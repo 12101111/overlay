@@ -526,7 +526,7 @@ src_configure() {
 	use clippy && tools+=',"clippy"'
 	use rustfmt && tools+=',"rustfmt"'
 	use rust-analyzer && tools+=',"rust-analyzer","rust-analyzer-proc-macro-srv"'
-	use rust-src && tools+=',"src"'
+	use rust-src && tools+=',"rust-src"'
 
 	if [[ ${PV} == *9999* ]]; then
 		use miri && tools+=',"miri"'
@@ -668,10 +668,7 @@ src_configure() {
 		$(if use lto && tc-is-clang && ! tc-ld-is-mold; then
 			echo "bootstrap-override-lld = true"
 		fi)
-		# only deny warnings if doc+wasm are NOT requested, documenting stage0 wasm std fails without it
-		# https://github.com/rust-lang/rust/issues/74976
-		# https://github.com/rust-lang/rust/issues/76526
-		deny-warnings = $(usex rust_sysroots_wasm $(usex doc false true) true)
+		deny-warnings = false
 		backtrace-on-ice = true
 		jemalloc = false
 		# See https://github.com/rust-lang/rust/issues/121124
