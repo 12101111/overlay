@@ -23,10 +23,10 @@ the web tests, and some patches only move test files around.
 
 Only changes under the test directories listed in KNOWN_TEST_PREFIXES may be
 dropped silently: the Chromium tarball strips those files, so failing hunks
-there are expected.  A hunk outside of those directories which cannot be
-applied (including one which is already applied) is an error, because dropping
-it could hide a real problem; the build is aborted so the patch can be fixed
-instead.
+there are expected, and so are git binary diffs which patch(1) cannot apply at
+all.  A change outside of those directories which cannot be applied (including
+a hunk which is already applied) is an error, because dropping it could hide a
+real problem; the build is aborted so the patch can be fixed instead.
 
 The script intentionally runs against the live tree, so it must be called
 right before the patch is applied: later patches of a series may rely on
@@ -37,14 +37,16 @@ Usage:
 
 The patch is rewritten in place.  A patch whose changes have been removed
 completely is truncated to an empty file, which patch(1) accepts as a no-op.
-A patch containing a git binary diff is rejected, because patch(1) cannot
-apply binary diffs and applying only its text parts could leave the tree in an
-inconsistent state.
+A git binary diff is dropped together with the rest of its test files, because
+patch(1) cannot apply binary diffs; outside of the test directories it is
+rejected, because applying only the text parts of such a patch could leave the
+tree in an inconsistent state.
 
 Exit status:
     0  every patch can be applied (possibly after dropping test files)
     1  error: an unappliable change outside of the test directories, an
-       unparsable patch, a git binary diff, or an unexpected patch(1) failure
+       unparsable patch, a git binary diff outside of them, or an unexpected
+       patch(1) failure
 
 This program is free software, distributed under the terms of the GNU General
 Public License version 2.
@@ -149,6 +151,11 @@ class Section:
     @property
     def has_filenames(self):
         return self.old_line is not None and self.new_line is not None
+
+    @property
+    def has_binary_diff(self):
+        """Return True if git recorded a binary change in this section."""
+        return any(b"GIT binary patch" in line for line in self.prefix)
 
     @property
     def header(self):
@@ -328,6 +335,67 @@ def filename_of(line, strip, what):
             % (what, strip + 1, text)
         )
     return "/".join(parts[strip:])
+
+
+def split_header_tokens(text):
+    """Split a 'diff --git' header into its path tokens.
+
+    Git separates the two paths with a space, but it quotes a path which
+    contains a space (or another special character), so splitting on
+    whitespace alone is not enough.
+    """
+    tokens = []
+    index = 0
+    length = len(text)
+    while index < length:
+        if text[index] == " ":
+            index += 1
+        elif text[index] == '"':
+            end = index + 1
+            while end < length:
+                if text[end] == "\\":
+                    end += 2
+                    continue
+                end += 1
+                if text[end - 1] == '"':
+                    break
+            tokens.append(text[index:end])
+            index = end
+        else:
+            end = text.find(" ", index)
+            if end < 0:
+                end = length
+            tokens.append(text[index:end])
+            index = end
+    return tokens
+
+
+def binary_section_paths(section, strip):
+    """Return the two paths named by a binary section's 'diff --git' header.
+
+    patch(1) cannot apply git binary diffs, so such a section never has the
+    '---'/'+++' pair the paths are usually taken from.
+    """
+    for line in section.prefix:
+        if not line.startswith(b"diff --git "):
+            continue
+        rest = line[len(b"diff --git "):].rstrip(b"\r\n")
+        tokens = split_header_tokens(rest.decode("utf-8", "surrogateescape"))
+        if len(tokens) != 2:
+            raise PatchError("cannot parse 'diff --git' header: %r" % line)
+        paths = []
+        for token in tokens:
+            if token.startswith('"') and token.endswith('"') and len(token) >= 2:
+                token = unquote_c(token[1:-1])
+            parts = token.split("/")
+            if len(parts) <= strip:
+                raise PatchError(
+                    "'diff --git' path has fewer than %d leading path "
+                    "components: %r" % (strip + 1, token)
+                )
+            paths.append("/".join(parts[strip:]))
+        return paths[0], paths[1]
+    raise PatchError("binary section without a 'diff --git' header")
 
 
 def run_patch(tree, data, strip, dry_run=False, reverse=False, fuzz=None):
@@ -566,15 +634,31 @@ def prune_patch(path, repo, strip, dry_run=False, verbose=False):
             "patch" % path
         )
 
-    # patch(1) does not support git binary diffs.  Applying only the text
-    # parts of such a patch could leave the tree in an inconsistent state, so
-    # refuse to touch it.
+    # patch(1) does not support git binary diffs; it rejects the patch as a
+    # whole, so such a section has to be removed.  Chromium's tarball strips
+    # the test files, and some patches update the expected images next to
+    # them, so dropping a binary diff which only touches known test
+    # directories is safe.  A binary diff anywhere else may be a real change
+    # to shipped code, and applying only the text parts of the patch could
+    # leave the tree in an inconsistent state, so refuse to touch it then.
+    binary_sections = []
     for section in sections:
-        if b"GIT binary patch" in b"".join(section.prefix):
+        if not section.has_binary_diff:
+            continue
+        try:
+            old_rel, new_rel = binary_section_paths(section, strip)
+        except PatchError as exc:
             raise PatchError(
-                "%s: contains a git binary diff, which patch(1) cannot apply"
-                % path
+                "%s: contains a git binary diff, which patch(1) cannot apply "
+                "(%s)" % (path, exc)
             )
+        if not all(is_test_path(rel) for rel in (old_rel, new_rel)):
+            raise PatchError(
+                "%s: contains a git binary diff outside of the test "
+                "directories (%s, %s), which patch(1) cannot apply"
+                % (path, old_rel, new_rel)
+            )
+        binary_sections.append(section)
 
     scratch_root = tempfile.mkdtemp(prefix="prune-hunks-")
     dropped_sections = []
@@ -595,7 +679,7 @@ def prune_patch(path, repo, strip, dry_run=False, verbose=False):
     finally:
         shutil.rmtree(scratch_root, ignore_errors=True)
 
-    if not dropped_sections and not dropped_hunks:
+    if not dropped_sections and not dropped_hunks and not binary_sections:
         # The dry run failed but every section applies on its own.  This
         # should not happen; leave the patch alone and fail loudly.
         raise PatchError(
@@ -626,6 +710,7 @@ def prune_patch(path, repo, strip, dry_run=False, verbose=False):
         )
 
     dropped_ids = {id(section) for section, _ in dropped_sections}
+    dropped_ids.update(id(section) for section in binary_sections)
     replacements = {id(section): kept for section, kept in dropped_hunks}
     output_lines = list(preamble)
     kept_sections = 0
@@ -652,10 +737,12 @@ def prune_patch(path, repo, strip, dry_run=False, verbose=False):
         write_patch(path, new_data)
     if verbose:
         print(
-            "[prune] %s: dropped %d test section(s), %d test hunk(s)"
+            "[prune] %s: dropped %d test section(s) (%d binary), "
+            "%d test hunk(s)"
             % (
                 name,
-                len(dropped_sections),
+                len(dropped_sections) + len(binary_sections),
+                len(binary_sections),
                 sum(len(sec.hunks) - len(kept) for sec, kept in dropped_hunks),
             ),
             file=sys.stderr,
@@ -666,7 +753,7 @@ def prune_patch(path, repo, strip, dry_run=False, verbose=False):
                 file=sys.stderr,
             )
 
-    return len(dropped_sections), sum(
+    return len(dropped_sections) + len(binary_sections), sum(
         len(s.hunks) - len(k) for s, k in dropped_hunks
     )
 

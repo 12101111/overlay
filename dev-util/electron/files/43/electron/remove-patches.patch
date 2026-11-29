@@ -1,0 +1,12 @@
+diff --git a/patches/chromium/.patches b/patches/chromium/.patches
+index 97fa994ff6..e35023ed75 100644
+--- a/patches/chromium/.patches
++++ b/patches/chromium/.patches
+@@ -571,7 +571,6 @@ cherry-pick-6e7047bfc51a.patch
+ cherry-pick-0960c42b6cfe.patch
+ cherry-pick-91c9bdd8ef00.patch
+ cherry-pick-7628505b506f.patch
+-cherry-pick-60bb54f3402e.patch
+ cherry-pick-ef06a0bd66c5.patch
+ cherry-pick-6eb62304a89c.patch
+ cherry-pick-eecf28dc06d8.patch

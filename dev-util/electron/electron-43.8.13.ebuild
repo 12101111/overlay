@@ -34,7 +34,7 @@ inherit rust-toolchain
 # find least version of available snapshot using files/url.sh
 CHROMIUM_VERSION="150.0.7871.222"
 # Keep this in sync with DEPS:node_version
-NODE_VERSION="24.22.1"
+NODE_VERSION="24.22.3"
 
 DESCRIPTION="Cross platform application development framework based on web technologies"
 HOMEPAGE="https://electronjs.org/"
