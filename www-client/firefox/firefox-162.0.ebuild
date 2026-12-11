@@ -3,7 +3,7 @@
 
 EAPI=8
 
-FIREFOX_PATCHSET="firefox-161-patches-01.tar.xz"
+FIREFOX_PATCHSET="firefox-162-patches-02.tar.xz"
 
 LLVM_COMPAT=( 22 23 )
 
@@ -120,7 +120,7 @@ COMMON_DEPEND="${FF_ONLY_DEPEND}
 	>=app-accessibility/at-spi2-core-2.46.0:2
 	dev-libs/glib:2
 	dev-libs/libffi:=
-	>=dev-libs/nss-3.133
+	>=dev-libs/nss-3.134
 	>=dev-libs/nspr-4.39
 	media-libs/alsa-lib
 	media-libs/fontconfig
