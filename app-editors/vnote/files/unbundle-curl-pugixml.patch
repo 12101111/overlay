@@ -32,10 +32,10 @@ index 32f41dc..cae9f34 100644
          DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
          FILES_MATCHING PATTERN "*.h" PATTERN "mobile" EXCLUDE
 diff --git a/third_party/CMakeLists.txt b/third_party/CMakeLists.txt
-index c1c8076..a0be214 100644
+index 1c2b55f..1db7782 100644
 --- a/third_party/CMakeLists.txt
 +++ b/third_party/CMakeLists.txt
-@@ -143,141 +143,19 @@ endfunction()
+@@ -152,141 +152,19 @@ endfunction()
  vxcore_add_sodium()
  
  

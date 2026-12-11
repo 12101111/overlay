@@ -1,8 +1,8 @@
 diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
-index 1b7693f6..b620c577 100644
+index 9d974d9..68eb3e1 100644
 --- a/src/CMakeLists.txt
 +++ b/src/CMakeLists.txt
-@@ -179,11 +179,7 @@ if(APPLE)
+@@ -180,11 +180,7 @@ if(APPLE)
  endif()
  
  get_target_property(VX_SODIUM_SOURCE_DIR sodium SOURCE_DIR)
@@ -14,7 +14,7 @@ index 1b7693f6..b620c577 100644
  
  # Copy the qt.conf on Windows
  if(WIN32)
-@@ -215,9 +211,6 @@ elseif(APPLE)
+@@ -216,9 +212,6 @@ elseif(APPLE)
          "${VX_SODIUM_SOURCE_DIR}/LICENSE"
          "$<TARGET_FILE_DIR:vnote>/../Resources/LICENSE.libsodium-cmake"
          COMMAND ${CMAKE_COMMAND} -E copy_if_different
@@ -24,7 +24,7 @@ index 1b7693f6..b620c577 100644
          "${PROJECT_SOURCE_DIR}/libs/m3/LICENSE"
          "$<TARGET_FILE_DIR:vnote>/../Resources/LICENSE.m3"
          COMMAND ${CMAKE_COMMAND} -E copy_if_different
-@@ -247,8 +240,6 @@ if (WIN32)
+@@ -248,8 +241,6 @@ if (WIN32)
          DESTINATION ${CMAKE_INSTALL_BINDIR} RENAME LICENSE.libsodium)
      install(FILES "${VX_SODIUM_SOURCE_DIR}/LICENSE"
          DESTINATION ${CMAKE_INSTALL_BINDIR} RENAME LICENSE.libsodium-cmake)
@@ -33,7 +33,7 @@ index 1b7693f6..b620c577 100644
      install(FILES "${PROJECT_SOURCE_DIR}/libs/m3/LICENSE"
          DESTINATION ${CMAKE_INSTALL_BINDIR} RENAME LICENSE.m3)
      install(FILES "${PROJECT_SOURCE_DIR}/libs/m3/third_party/nlohmann/LICENSE.MIT"
-@@ -292,8 +283,6 @@ else()
+@@ -293,8 +284,6 @@ else()
          DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/vnote RENAME LICENSE.libsodium)
      install(FILES "${VX_SODIUM_SOURCE_DIR}/LICENSE"
          DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/vnote RENAME LICENSE.libsodium-cmake)

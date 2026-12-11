@@ -19,10 +19,10 @@ index 1313756..345589e 100644
  #include <memory>
  
 diff --git a/third_party/CMakeLists.txt b/third_party/CMakeLists.txt
-index 9b35ca7..c1c8076 100644
+index 2ee610e..1c2b55f 100644
 --- a/third_party/CMakeLists.txt
 +++ b/third_party/CMakeLists.txt
-@@ -18,70 +18,110 @@ if(NOT TARGET cmark)
+@@ -18,76 +18,116 @@ if(NOT TARGET cmark)
    endif()
  endif()
  
@@ -39,7 +39,13 @@ index 9b35ca7..c1c8076 100644
 -# <_stdio.h> and breaks the build. macOS always ships /usr/lib/libz.dylib,
 -# so falling back to the system zlib is the same path every other macOS
 -# project (Homebrew libgit2, Git for macOS, ripgrep, ...) takes.
--if(APPLE)
+-# Linux consumers must share the system zlib: libgit2's bundled NO_GZIP copy
+-# otherwise exports inflate/deflate into the executable and breaks Qt WebEngine.
+-if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+-  set(ZLIB_USE_STATIC_LIBS OFF CACHE BOOL "Use shared system zlib on Linux" FORCE)
+-  find_package(ZLIB REQUIRED)
+-  set(USE_BUNDLED_ZLIB OFF CACHE BOOL "" FORCE)
+-elseif(APPLE)
 -  set(USE_BUNDLED_ZLIB OFF CACHE BOOL "" FORCE)
 -else()
 -  set(USE_BUNDLED_ZLIB ON CACHE BOOL "" FORCE)
@@ -128,7 +134,7 @@ index 9b35ca7..c1c8076 100644
 -  target_compile_options(libgit2package PRIVATE -w)
 +
 +if(VXCORE_USE_BUNDLED_LIBGIT2)
-+  # Bundled fallback — git submodule, statically linked, HTTPS only (no SSH).
++  # libgit2 — git submodule, statically linked, HTTPS only (no SSH).
 +  # Cache overrides MUST be set BEFORE add_subdirectory so libgit2's CMake sees them.
 +  set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
 +  set(BUILD_TESTS OFF CACHE BOOL "" FORCE)
@@ -141,7 +147,13 @@ index 9b35ca7..c1c8076 100644
 +  # <_stdio.h> and breaks the build. macOS always ships /usr/lib/libz.dylib,
 +  # so falling back to the system zlib is the same path every other macOS
 +  # project (Homebrew libgit2, Git for macOS, ripgrep, ...) takes.
-+  if(APPLE)
++  # Linux consumers must share the system zlib: libgit2's bundled NO_GZIP copy
++  # otherwise exports inflate/deflate into the executable and breaks Qt WebEngine.
++  if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
++    set(ZLIB_USE_STATIC_LIBS OFF CACHE BOOL "Use shared system zlib on Linux" FORCE)
++    find_package(ZLIB REQUIRED)
++    set(USE_BUNDLED_ZLIB OFF CACHE BOOL "" FORCE)
++  elseif(APPLE)
 +    set(USE_BUNDLED_ZLIB OFF CACHE BOOL "" FORCE)
 +  else()
 +    set(USE_BUNDLED_ZLIB ON CACHE BOOL "" FORCE)

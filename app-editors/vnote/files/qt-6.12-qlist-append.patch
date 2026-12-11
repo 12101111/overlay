@@ -1,0 +1,27 @@
+diff --git a/libs/vtextedit/src/markdowneditor/vmarkdowneditor.cpp b/libs/vtextedit/src/markdowneditor/vmarkdowneditor.cpp
+index e867193..dd4595e 100644
+--- a/libs/vtextedit/src/markdowneditor/vmarkdowneditor.cpp
++++ b/libs/vtextedit/src/markdowneditor/vmarkdowneditor.cpp
+@@ -2849,7 +2849,7 @@ void VMarkdownEditor::applyConcealRanges(const md::ConcealRanges &p_ranges) {
+           valid = false;
+           break;
+         }
+-        snapshot.m_runs.append({span.m_startPos, span.m_endPos, {}});
++        snapshot.m_runs.append(TextDocumentLayout::ConcealRun{span.m_startPos, span.m_endPos, {}});
+       }
+       if (!valid) {
+         snapshot.m_runs.resize(group.m_firstRun);
+diff --git a/src/widgets/editors/imagesizeedits.cpp b/src/widgets/editors/imagesizeedits.cpp
+index dd744cd..dc4947a 100644
+--- a/src/widgets/editors/imagesizeedits.cpp
++++ b/src/widgets/editors/imagesizeedits.cpp
+@@ -81,7 +81,8 @@ QVector<SpanEdit> vnotex::planHtmlImageSizeEdits(const QString &p_content, int p
+         // still swallows its separator.
+         const int floor =
+             attr.m_attrStart >= insertAt ? qMax(p_regionStart, insertAt) : p_regionStart;
+-        edits.append({widenRemovalStart(p_content, floor, attr.m_attrStart), attr.m_attrEnd, {}});
++        edits.append(SpanEdit{widenRemovalStart(p_content, floor, attr.m_attrStart),
++                              attr.m_attrEnd, {}});
+       }
+       first = false;
+     }

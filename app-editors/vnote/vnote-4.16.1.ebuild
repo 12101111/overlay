@@ -398,7 +398,8 @@ BDEPEND="
 	typst? ( ${RUST_DEPEND} )
 "
 DEPEND="
-	dev-qt/qtbase:6=[X,cups,gui,network,sql,widgets]
+	dev-qt/qtbase:6=[X,concurrent,cups,gui,network,sql,widgets]
+	dev-qt/qt5compat:6=
 	dev-qt/qtdeclarative:6=
 	dev-qt/qtwebchannel:6=
 	typst? ( dev-qt/qtwebengine:6[pdfium] )
@@ -444,6 +445,9 @@ src_prepare() {
 	# Make the Typst editor and its Rust helper follow USE=typst instead of
 	# being force-enabled, and keep the vnote sources buildable without them.
 	eapply "${FILESDIR}/typst-optional.patch"
+	# Qt 6.12's QList::append(QList&&) overload makes a few brace-enclosed
+	# aggregate initializers ambiguous for GCC.
+	eapply "${FILESDIR}/qt-6.12-qlist-append.patch"
 	cmake_src_prepare
 }
 
