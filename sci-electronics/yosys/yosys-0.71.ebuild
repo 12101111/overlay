@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{13..15} )
 LLVM_COMPAT=( {18..23} )
 
 inherit cmake python-any-r1 llvm-r2
@@ -22,6 +22,7 @@ RDEPEND="
 	dev-libs/boost:=
 	dev-libs/libffi:=
 	dev-lang/tcl:=
+	dev-python/click
 	$(llvm_gen_dep '
 		llvm-core/clang:${LLVM_SLOT}=
 	')
@@ -41,8 +42,9 @@ BDEPEND="
 "
 
 PATCHES=(
-	"${FILESDIR}"/${PN}-0.69-respect-flags.patch
-	"${FILESDIR}"/${PN}-0.67-cmake4-compat.patch
+	"${FILESDIR}"/${PN}-0.71-respect-flags.patch
+	"${FILESDIR}"/${PN}-0.71-cmake4-compat.patch
+	"${FILESDIR}"/${PN}-0.71-abc-no-lto.patch
 )
 
 src_prepare() {
