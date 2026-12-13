@@ -1,7 +1,7 @@
-From 0fde17b7a6179bde46c546f70969e6a3f8784809 Mon Sep 17 00:00:00 2001
+From 3dc46dd27d8e4a7698f5cd648a4044ac18e31567 Mon Sep 17 00:00:00 2001
 From: 12101111 <w12101111@gmail.com>
 Date: Mon, 10 Mar 2025 15:07:55 +0800
-Subject: [PATCH 07/15] Don't warn electron args
+Subject: [PATCH 07/14] Don't warn electron args
 
 ---
  src/vs/platform/environment/common/argv.ts | 2 ++
@@ -9,10 +9,10 @@ Subject: [PATCH 07/15] Don't warn electron args
  2 files changed, 4 insertions(+)
 
 diff --git a/src/vs/platform/environment/common/argv.ts b/src/vs/platform/environment/common/argv.ts
-index f6108fb1799..a742351131c 100644
+index cb471c169f2..969a092f225 100644
 --- a/src/vs/platform/environment/common/argv.ts
 +++ b/src/vs/platform/environment/common/argv.ts
-@@ -180,4 +180,6 @@ export interface NativeParsedArgs {
+@@ -181,4 +181,6 @@ export interface NativeParsedArgs {
  	'trace-startup-file'?: string;
  	'trace-startup-duration'?: string;
  	'xdg-portal-required-version'?: string;
@@ -20,10 +20,10 @@ index f6108fb1799..a742351131c 100644
 +	'enable-features'?: string;
  }
 diff --git a/src/vs/platform/environment/node/argv.ts b/src/vs/platform/environment/node/argv.ts
-index 5077e95f217..12a6c83598a 100644
+index d47b595bcf6..b8a6d329089 100644
 --- a/src/vs/platform/environment/node/argv.ts
 +++ b/src/vs/platform/environment/node/argv.ts
-@@ -254,6 +254,8 @@ export const OPTIONS: OptionDescriptions<Required<NativeParsedArgs>> = {
+@@ -255,6 +255,8 @@ export const OPTIONS: OptionDescriptions<Required<NativeParsedArgs>> = {
  	'trace-startup-file': { type: 'string' },
  	'trace-startup-duration': { type: 'string' },
  	'xdg-portal-required-version': { type: 'string' },

@@ -1,14 +1,14 @@
-From 1f5e207d6e63df1a2a7cf385c4d63599c0be5b56 Mon Sep 17 00:00:00 2001
+From d7d666053b33fbe765db4824bd71a58a6c1ff448 Mon Sep 17 00:00:00 2001
 From: 12101111 <w12101111@gmail.com>
 Date: Sun, 15 Nov 2026 15:56:19 +0800
-Subject: [PATCH 12/15] skip npm version check
+Subject: [PATCH 12/14] skip npm version check
 
 ---
  build/npm/preinstall.ts | 1 -
  1 file changed, 1 deletion(-)
 
 diff --git a/build/npm/preinstall.ts b/build/npm/preinstall.ts
-index a427441c136..ac67c013f48 100644
+index 3e7a0bc4975..962ecf6ebb6 100644
 --- a/build/npm/preinstall.ts
 +++ b/build/npm/preinstall.ts
 @@ -13,7 +13,6 @@ import { readNativeBuildConfig } from './pnpm/nativeBuildEnv.ts';

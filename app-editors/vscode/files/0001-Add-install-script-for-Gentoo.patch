@@ -1,17 +1,17 @@
-From 8d67fbc7ec4d66b166a19acfa85b0b8b0d5df6c5 Mon Sep 17 00:00:00 2001
+From ecd474ad0f0e75737ff0b2bc47aa270958f444ad Mon Sep 17 00:00:00 2001
 From: 12101111 <w12101111@gmail.com>
 Date: Fri, 5 Jun 2026 21:19:44 +0800
-Subject: [PATCH 01/15] Add install script for Gentoo
+Subject: [PATCH 01/14] Add install script for Gentoo
 
 ---
- build/gulpfile.vscode.linux.ts | 53 ++++++++++++++++++++++++++++++++++
- 1 file changed, 53 insertions(+)
+ build/gulpfile.vscode.linux.ts | 57 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
 
 diff --git a/build/gulpfile.vscode.linux.ts b/build/gulpfile.vscode.linux.ts
-index 121cbc83387..d7d699d636f 100644
+index b7c44e33670..f1957c198af 100644
 --- a/build/gulpfile.vscode.linux.ts
 +++ b/build/gulpfile.vscode.linux.ts
-@@ -291,6 +291,57 @@ function buildSnapPackage(arch: string) {
+@@ -327,6 +327,60 @@ function buildSnapPackage(arch: SnapArchitecture) {
  	return () => exec('snapcraft', { cwd });
  }
  
@@ -19,17 +19,20 @@ index 121cbc83387..d7d699d636f 100644
 +	const binaryDir = '../VSCode-linux-' + arch;
 +	const destination = process.env.DESTDIR!;
 +	const libDir = process.env.LIBDIR!;
++	// `savedconfig` product.json files may predate linuxDesktopName.
++	const desktopName = product.linuxDesktopName || product.applicationName;
 +
 +	return function () {
 +		const desktop = gulp.src('resources/linux/code.desktop', { base: '.' })
-+			.pipe(rename('usr/share/applications/' + product.applicationName + '.desktop'));
++			.pipe(rename(`usr/share/applications/${desktopName}.desktop`));
 +
 +		const desktopUrlHandler = gulp.src('resources/linux/code-url-handler.desktop', { base: '.' })
-+			.pipe(rename('usr/share/applications/' + product.applicationName + '-url-handler.desktop'));
++			.pipe(rename(`usr/share/applications/${desktopName}.UrlHandler.desktop`));
 +
-+		const desktops = es.merge(desktop, desktopUrlHandler)
++		const desktops = merge(desktop, desktopUrlHandler)
 +			.pipe(replace('@@NAME_LONG@@', product.nameLong))
 +			.pipe(replace('@@NAME_SHORT@@', product.nameShort))
++			.pipe(replace('@@DESKTOP_NAME@@', desktopName))
 +			.pipe(replace('@@NAME@@', product.applicationName))
 +			.pipe(replace('@@EXEC@@', `/usr/${libDir}/vscode/bin/${product.applicationName}`))
 +			.pipe(replace('@@ICON@@', product.linuxIconName))
@@ -37,9 +40,9 @@ index 121cbc83387..d7d699d636f 100644
 +
 +		const appdata = gulp.src('resources/linux/code.appdata.xml', { base: '.' })
 +			.pipe(replace('@@NAME_LONG@@', product.nameLong))
-+			.pipe(replace('@@NAME@@', product.applicationName))
++			.pipe(replace('@@NAME@@', desktopName))
 +			.pipe(replace('@@LICENSE@@', product.licenseName))
-+			.pipe(rename('usr/share/metainfo/' + product.applicationName + '.appdata.xml'));
++			.pipe(rename(`usr/share/metainfo/${desktopName}.appdata.xml`));
 +
 +		const workspaceMime = gulp.src('resources/linux/code-workspace.xml', { base: '.' })
 +			.pipe(replace('@@NAME_LONG@@', product.nameLong))
@@ -60,22 +63,25 @@ index 121cbc83387..d7d699d636f 100644
 +		const code = gulp.src(binaryDir + '/**/*', { base: binaryDir })
 +			.pipe(rename(function (p) { p.dirname = `usr/${libDir}/vscode/${p.dirname}`; }));
 +
-+		const all = es.merge(code, desktops, appdata, workspaceMime, icon, bash_completion, zsh_completion);
++		const all = merge(code, desktops, appdata, workspaceMime, icon, bash_completion, zsh_completion);
 +
 +		return all.pipe(vfs.dest(destination));
 +	};
 +}
 +
- const BUILD_TARGETS = [
+ const BUILD_TARGETS: readonly { arch: LinuxPackageArchitecture }[] = [
  	{ arch: 'x64' },
  	{ arch: 'armhf' },
-@@ -314,4 +365,6 @@ BUILD_TARGETS.forEach(({ arch }) => {
- 	task.task(prepareSnapTask);
- 	const buildSnapTask = task.define(`vscode-linux-${arch}-build-snap`, task.series(prepareSnapTask, buildSnapPackage(arch)));
- 	task.task(buildSnapTask);
+@@ -345,6 +399,9 @@ BUILD_TARGETS.forEach(({ arch }) => {
+ 	task.task(prepareRpmTask);
+ 	const buildRpmTask = task.define(`vscode-linux-${arch}-build-rpm`, buildRpmPackage(arch));
+ 	task.task(buildRpmTask);
++
 +	const installGentooTask = task.define(`vscode-linux-${arch}-install-gentoo`, installGentooPackage(arch));
 +	task.task(installGentooTask);
  });
+ 
+ const SNAP_BUILD_TARGETS: readonly { arch: SnapArchitecture }[] = [
 -- 
 2.56.1
 

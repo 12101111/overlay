@@ -1,17 +1,17 @@
-From 6daf29034f717f68ab19c9ebae0cf37b39e9bf03 Mon Sep 17 00:00:00 2001
+From 09120954958d4e01633068131a9499f92b5d0ff6 Mon Sep 17 00:00:00 2001
 From: 12101111 <w12101111@gmail.com>
 Date: Sat, 26 Sep 2026 16:34:48 +0800
-Subject: [PATCH 02/15] Don't download bundle marketplace extensions in gulp
+Subject: [PATCH 02/14] Don't download bundle marketplace extensions in gulp
 
 ---
  build/gulpfile.extensions.ts | 7 -------
  1 file changed, 7 deletions(-)
 
 diff --git a/build/gulpfile.extensions.ts b/build/gulpfile.extensions.ts
-index 092c2124be4..07e71ac5af8 100644
+index edcd14b7617..2790b159d26 100644
 --- a/build/gulpfile.extensions.ts
 +++ b/build/gulpfile.extensions.ts
-@@ -252,17 +252,11 @@ task.task(compileExtensionMediaBuildTask);
+@@ -254,17 +254,11 @@ task.task(compileExtensionMediaBuildTask);
   */
  export const cleanExtensionsBuildTask = task.define('clean-extensions-build', util.rimraf('.build/extensions'));
  
@@ -29,7 +29,7 @@ index 092c2124be4..07e71ac5af8 100644
  	task.define('bundle-non-native-extensions-build', () => ext.packageNonNativeLocalExtensionsStream(false).pipe(gulp.dest('.build')))
  ));
  task.task(compileNonNativeExtensionsBuildTask);
-@@ -287,7 +281,6 @@ task.task(compileCopilotExtensionBuildTask);
+@@ -294,7 +288,6 @@ task.task(compileCopilotExtensionBuildTask);
   */
  export const compileAllExtensionsBuildTask = task.define('compile-extensions-build', task.series(
  	cleanExtensionsBuildTask,

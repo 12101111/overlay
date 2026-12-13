@@ -1,17 +1,17 @@
-From 8a2271778349a36bc4085b6e31ecc9a6a1dfdc6a Mon Sep 17 00:00:00 2001
+From ee71ad43a3d835d71d9d101f4a59c517aa762e15 Mon Sep 17 00:00:00 2001
 From: 12101111 <w12101111@gmail.com>
 Date: Sun, 15 Nov 2026 15:55:29 +0800
-Subject: [PATCH 10/15] Accpet FLAGS from env
+Subject: [PATCH 10/14] Accpet FLAGS from env
 
 ---
  build/npm/postinstall.ts | 11 -----------
  1 file changed, 11 deletions(-)
 
 diff --git a/build/npm/postinstall.ts b/build/npm/postinstall.ts
-index 1116576148c..5d3e9f6e1c2 100644
+index 06dbe02cb6b..651fd1bba8a 100644
 --- a/build/npm/postinstall.ts
 +++ b/build/npm/postinstall.ts
-@@ -136,17 +136,10 @@ function getRemoteEnv(): NodeJS.ProcessEnv {
+@@ -138,17 +138,10 @@ function getRemoteEnv(): NodeJS.ProcessEnv {
  	const env: NodeJS.ProcessEnv = { ...process.env };
  	if (process.env['VSCODE_REMOTE_CC']) {
  		env['CC'] = process.env['VSCODE_REMOTE_CC'];
@@ -29,7 +29,7 @@ index 1116576148c..5d3e9f6e1c2 100644
  	if (process.env['VSCODE_REMOTE_CXXFLAGS']) { env['CXXFLAGS'] = process.env['VSCODE_REMOTE_CXXFLAGS']; }
  	if (process.env['VSCODE_REMOTE_LDFLAGS']) { env['LDFLAGS'] = process.env['VSCODE_REMOTE_LDFLAGS']; }
  	return env;
-@@ -223,10 +216,6 @@ async function main() {
+@@ -225,10 +218,6 @@ async function main() {
  			// build/.pnpmfile.mjs sets the native module build variables: the `nativeBuild` field of
  			// build/package.json, the running Node.js version and the host architecture.
  			const env: NodeJS.ProcessEnv = { ...process.env };

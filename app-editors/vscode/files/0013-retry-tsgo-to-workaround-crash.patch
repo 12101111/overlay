@@ -1,14 +1,14 @@
-From 2bfb934ae3e9ae40d56ca54acb5303720df015b1 Mon Sep 17 00:00:00 2001
+From f9a34accd36d18710ff24e7d2ef7963a3f18d09c Mon Sep 17 00:00:00 2001
 From: 12101111 <w12101111@gmail.com>
 Date: Sun, 15 Nov 2026 16:05:09 +0800
-Subject: [PATCH 13/15] retry tsgo to workaround crash
+Subject: [PATCH 13/14] retry tsgo to workaround crash
 
 ---
  build/lib/tsgo.ts | 70 ++++++++++++++++++++++++++---------------------
  1 file changed, 39 insertions(+), 31 deletions(-)
 
 diff --git a/build/lib/tsgo.ts b/build/lib/tsgo.ts
-index c218d131c05..5c5c49b5c6f 100644
+index aee468ad4f5..1438eed247b 100644
 --- a/build/lib/tsgo.ts
 +++ b/build/lib/tsgo.ts
 @@ -42,44 +42,52 @@ export function spawnTsgo(projectPath: string, config: { taskName: string; noEmi

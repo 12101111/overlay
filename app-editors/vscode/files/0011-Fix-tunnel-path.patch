@@ -1,7 +1,7 @@
-From 03fa2168f2333b913f5da636b702b519d625712c Mon Sep 17 00:00:00 2001
+From b6ac57254af89503e67b33de12cbfc8fb5e7b48b Mon Sep 17 00:00:00 2001
 From: 12101111 <w12101111@gmail.com>
 Date: Tue, 10 Mar 2026 19:32:17 +0800
-Subject: [PATCH 11/15] Fix tunnel path
+Subject: [PATCH 11/14] Fix tunnel path
 
 ---
  src/vs/code/node/cli.ts | 2 +-

@@ -1,18 +1,18 @@
-From ea44af2e8a68e7d027c491a99e3ec6a4e3e206af Mon Sep 17 00:00:00 2001
+From bb59551b711b1dc4fbaaf583e788e684f5bed42a Mon Sep 17 00:00:00 2001
 From: 12101111 <w12101111@gmail.com>
 Date: Sun, 4 Jan 2026 21:35:18 +0800
-Subject: [PATCH 09/15] Add support for riscv64, loong64
+Subject: [PATCH 09/14] Add support for riscv64, loong64
 
 ---
  build/gulpfile.scan.ts                                 |  2 ++
- build/gulpfile.vscode.linux.ts                         |  6 ++++++
+ build/gulpfile.vscode.linux.ts                         |  8 +++++++-
  build/gulpfile.vscode.ts                               |  2 ++
  .../extensionManagement/common/extensionManagement.ts  | 10 ++++++++++
  src/vs/platform/extensions/common/extensions.ts        |  2 ++
- 5 files changed, 22 insertions(+)
+ 5 files changed, 23 insertions(+), 1 deletion(-)
 
 diff --git a/build/gulpfile.scan.ts b/build/gulpfile.scan.ts
-index 972b335a4d2..e89bde12bd1 100644
+index 06aca72f2d3..51e17416ded 100644
 --- a/build/gulpfile.scan.ts
 +++ b/build/gulpfile.scan.ts
 @@ -21,6 +21,8 @@ const BUILD_TARGETS = [
@@ -25,7 +25,7 @@ index 972b335a4d2..e89bde12bd1 100644
  
  // The following files do not have PDBs downloaded for them during the download symbols process.
 diff --git a/build/gulpfile.vscode.linux.ts b/build/gulpfile.vscode.linux.ts
-index d7d699d636f..00b5d0ef9cc 100644
+index f1957c198af..7b5fa33f4cd 100644
 --- a/build/gulpfile.vscode.linux.ts
 +++ b/build/gulpfile.vscode.linux.ts
 @@ -33,6 +33,8 @@ function getDebPackageArch(arch: string): string {
@@ -37,7 +37,7 @@ index d7d699d636f..00b5d0ef9cc 100644
  		default: throw new Error(`Unknown arch: ${arch}`);
  	}
  }
-@@ -146,6 +148,8 @@ function getRpmPackageArch(arch: string): string {
+@@ -155,6 +157,8 @@ function getRpmPackageArch(arch: string): string {
  		case 'x64': return 'x86_64';
  		case 'armhf': return 'armv7hl';
  		case 'arm64': return 'aarch64';
@@ -46,7 +46,16 @@ index d7d699d636f..00b5d0ef9cc 100644
  		default: throw new Error(`Unknown arch: ${arch}`);
  	}
  }
-@@ -346,6 +350,8 @@ const BUILD_TARGETS = [
+@@ -250,7 +254,7 @@ function getSnapBuildPath(arch: string): string {
+ 	return `.build/linux/snap/${arch}/${product.applicationName}-${arch}`;
+ }
+ 
+-type LinuxPackageArchitecture = 'x64' | 'arm64' | 'armhf';
++type LinuxPackageArchitecture = 'x64' | 'arm64' | 'armhf' | 'riscv64' | 'loong64';
+ type SnapArchitecture = 'x64' | 'arm64';
+ 
+ const snapArchitectureConfig: Record<SnapArchitecture, {
+@@ -385,6 +389,8 @@ const BUILD_TARGETS: readonly { arch: LinuxPackageArchitecture }[] = [
  	{ arch: 'x64' },
  	{ arch: 'armhf' },
  	{ arch: 'arm64' },
@@ -56,10 +65,10 @@ index d7d699d636f..00b5d0ef9cc 100644
  
  BUILD_TARGETS.forEach(({ arch }) => {
 diff --git a/build/gulpfile.vscode.ts b/build/gulpfile.vscode.ts
-index 9762e76df11..d35cba1d4c9 100644
+index 0326acb2f64..c4d63d4c9f5 100644
 --- a/build/gulpfile.vscode.ts
 +++ b/build/gulpfile.vscode.ts
-@@ -588,6 +588,8 @@ const BUILD_TARGETS = [
+@@ -574,6 +574,8 @@ const BUILD_TARGETS = [
  	{ platform: 'linux', arch: 'x64' },
  	{ platform: 'linux', arch: 'armhf' },
  	{ platform: 'linux', arch: 'arm64' },
@@ -69,7 +78,7 @@ index 9762e76df11..d35cba1d4c9 100644
  BUILD_TARGETS.forEach(buildTarget => {
  	const dashed = (str: string) => (str ? `-${str}` : ``);
 diff --git a/src/vs/platform/extensionManagement/common/extensionManagement.ts b/src/vs/platform/extensionManagement/common/extensionManagement.ts
-index d15c6b18013..9bacedef004 100644
+index 7c466c161e2..2da9916c0ba 100644
 --- a/src/vs/platform/extensionManagement/common/extensionManagement.ts
 +++ b/src/vs/platform/extensionManagement/common/extensionManagement.ts
 @@ -48,6 +48,8 @@ export function TargetPlatformToString(targetPlatform: TargetPlatform) {
@@ -104,10 +113,10 @@ index d15c6b18013..9bacedef004 100644
  
  		case 'alpine':
 diff --git a/src/vs/platform/extensions/common/extensions.ts b/src/vs/platform/extensions/common/extensions.ts
-index 86551408c70..79f3c5733ea 100644
+index 7c90ae7a065..776105d8d97 100644
 --- a/src/vs/platform/extensions/common/extensions.ts
 +++ b/src/vs/platform/extensions/common/extensions.ts
-@@ -405,6 +405,8 @@ export const enum TargetPlatform {
+@@ -413,6 +413,8 @@ export const enum TargetPlatform {
  	LINUX_X64 = 'linux-x64',
  	LINUX_ARM64 = 'linux-arm64',
  	LINUX_ARMHF = 'linux-armhf',

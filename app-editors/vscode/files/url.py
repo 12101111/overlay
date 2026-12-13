@@ -29,7 +29,11 @@ def load(root, relpath):
     path = os.path.join(root, relpath)
     try:
         with open(path) as f:
-            return yaml.safe_load(f)
+            # pnpm 12 writes the lockfile as multiple YAML documents: the last one
+            # holds the workspace's packages (the first holds pnpm's own
+            # packageManagerDependencies).
+            docs = [doc for doc in yaml.safe_load_all(f) if isinstance(doc, dict)]
+            return docs[-1] if docs else None
     except FileNotFoundError:
         return None
 
