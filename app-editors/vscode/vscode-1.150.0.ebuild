@@ -2687,6 +2687,10 @@ src_install() {
 		done
 	fi
 
+	# remove blob, need openssl3 + webkit-gtk 4.0.
+	# Login still works via fallback localhost server.
+	rm "${ED}${vscode_path}/resources/app/extensions/microsoft-authentication/dist/libmsalruntime.so" || die
+
 	sed -i "2i	\"commit\": \"${COMMIT}\"," "${ED}${vscode_path}/resources/app/product.json"
 	sed -i "s/ELECTRON=\"\$VSCODE_PATH\/${app_name}\"/ELECTRON=\"\/usr\/$(get_libdir)\/electron-${ELECTRON_SLOT}\/electron\"/g" \
 		"${ED}${vscode_path}/bin/${app_name}"
