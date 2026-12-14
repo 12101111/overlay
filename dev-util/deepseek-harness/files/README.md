@@ -165,12 +165,12 @@ host, and the local registry has to answer.  A missing optional dependency is
 only a warning (pnpm prints `could not be fetched ... Excluding it`), which is
 what keeps a musl host working when the glibc engine is not in the registry.
 
-Counts for 0.3.0-rc.1: `NPMPKGS` 676 (104 MiB), `NPMPKGS_X64` 11 (34 MiB),
+Counts for 0.3.0-rc.2: `NPMPKGS` 675 (105 MiB), `NPMPKGS_X64` 11 (34 MiB),
 `NPMPKGS_ARM64` 11 (37 MiB), plus one LibreOfficeKit engine (100 MiB on x64
 glibc, 96 MiB on arm64 glibc, 46 MiB WASM).  That makes a glibc amd64 build
-238 MiB, musl amd64 184 MiB, glibc arm64 237 MiB and musl arm64 187 MiB.  The
+239 MiB, musl amd64 185 MiB, glibc arm64 238 MiB and musl arm64 188 MiB.  The
 CLI tarball, the source archive, the require-builtin archive and the
-`node-addon-api` headers are four more distfiles; `Manifest` carries 705
+`node-addon-api` headers are four more distfiles; `Manifest` carries 704
 entries (every arch and libc variant).
 
 pnpm is a runtime dependency as well, because `dsh plugin` forwards its
