@@ -88,6 +88,8 @@ KNOWN_TEST_PREFIXES = (
     "src/tests/",                       # third_party/angle
     "test/",                            # v8
     "third_party/blink/web_tests/",     # chromium
+    "third_party/blink/tools/blinkpy/wpt_tests/",  # chromium
+    "chrome/test/data",                 # chromium
 )
 
 
@@ -492,11 +494,7 @@ def section_status(section, repo, strip, scratch_root):
     if old_rel is None and new_rel is None:
         return "keep", "no file names"
 
-    if old_rel is None:                     # creation
-        parent = os.path.dirname(new_rel)
-        if parent and not os.path.isdir(os.path.join(repo, parent)):
-            return "drop", "%s: parent directory does not exist" % new_rel
-    else:
+    if old_rel is not None:
         if not os.path.lexists(os.path.join(repo, old_rel)):
             return "drop", "%s: file does not exist" % old_rel
         if new_rel is not None and old_rel != new_rel:
