@@ -82,15 +82,15 @@ diff --git a/src/controllers/CMakeLists.txt b/src/controllers/CMakeLists.txt
 index 1079f33..1329f2f 100644
 --- a/src/controllers/CMakeLists.txt
 +++ b/src/controllers/CMakeLists.txt
-@@ -23,7 +23,6 @@ target_sources(vnote PRIVATE
-     textviewwindowcontroller.cpp textviewwindowcontroller.h
+@@ -24,7 +24,6 @@ target_sources(vnote PRIVATE
+     richtextviewwindowcontroller.cpp richtextviewwindowcontroller.h
      todoviewwindowcontroller.cpp todoviewwindowcontroller.h
      todostickercontroller.cpp todostickercontroller.h
 -    typstviewwindowcontroller.cpp typstviewwindowcontroller.h
      commentcontroller.cpp commentcontroller.h
      pdfviewwindowcontroller.cpp pdfviewwindowcontroller.h
      mindmapviewwindowcontroller.cpp mindmapviewwindowcontroller.h
-@@ -57,3 +56,8 @@ target_include_directories(vnote PRIVATE
+@@ -59,3 +58,8 @@ target_include_directories(vnote PRIVATE
      ${CMAKE_CURRENT_SOURCE_DIR}
  )
  
@@ -103,10 +103,10 @@ diff --git a/src/export/CMakeLists.txt b/src/export/CMakeLists.txt
 index 2cc32e1..3ad07d8 100644
 --- a/src/export/CMakeLists.txt
 +++ b/src/export/CMakeLists.txt
-@@ -6,10 +6,15 @@ target_sources(vnote PRIVATE
-     exportrendererfactory.cpp exportrendererfactory.h
+@@ -7,10 +7,15 @@ target_sources(vnote PRIVATE
      exportbuiltinrenderers.cpp
      mindmapexporter.cpp mindmapexporter.h
+     richtextexporter.cpp richtextexporter.h
 -    typstexporter.cpp typstexporter.h
      htmlpdfexporter.cpp htmlpdfexporter.h
      exportfontresolver.cpp exportfontresolver.h
@@ -124,10 +124,10 @@ diff --git a/src/export/exportbuiltinrenderers.cpp b/src/export/exportbuiltinren
 index 8d04dcb..8b7146c 100644
 --- a/src/export/exportbuiltinrenderers.cpp
 +++ b/src/export/exportbuiltinrenderers.cpp
-@@ -1,7 +1,9 @@
- #include "exportrendererfactory.h"
+@@ -2,7 +2,9 @@
  
  #include "mindmapexporter.h"
+ #include "richtextexporter.h"
 +#ifdef VTEXTEDIT_ENABLE_TYPST
  #include "typstexporter.h"
 +#endif
@@ -154,8 +154,8 @@ diff --git a/src/gui/services/viewwindowfactory.cpp b/src/gui/services/viewwindo
 index 1e89c1f..de6d93d 100644
 --- a/src/gui/services/viewwindowfactory.cpp
 +++ b/src/gui/services/viewwindowfactory.cpp
-@@ -11,7 +11,9 @@
- #include <widgets/mindmapviewwindow2.h>
+@@ -12,7 +12,9 @@
+ #include <widgets/richtextviewwindow.h>
  #include <widgets/textviewwindow2.h>
  #include <widgets/todoviewwindow.h>
 +#ifdef VTEXTEDIT_ENABLE_TYPST
