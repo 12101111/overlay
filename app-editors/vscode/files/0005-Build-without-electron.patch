@@ -1,4 +1,4 @@
-From fea68c0f869bcbf72ac9b1aea51ef13cc1f133cc Mon Sep 17 00:00:00 2001
+From fafb15022544f6cf0e90fd7857318b92780a9349 Mon Sep 17 00:00:00 2001
 From: 12101111 <w12101111@gmail.com>
 Date: Sun, 15 Nov 2026 15:53:38 +0800
 Subject: [PATCH 05/14] Build without electron
@@ -55,7 +55,7 @@ index e4426991f5c..0326acb2f64 100644
  				'**',
  				'!LICENSE',
 diff --git a/build/npm/preinstall.ts b/build/npm/preinstall.ts
-index 2de1c57eca9..3e7a0bc4975 100644
+index 0d26a491a80..04192f6602a 100644
 --- a/build/npm/preinstall.ts
 +++ b/build/npm/preinstall.ts
 @@ -114,6 +114,9 @@ function hasSupportedVisualStudioVersion() {

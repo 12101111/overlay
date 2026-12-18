@@ -1,4 +1,4 @@
-From bb59551b711b1dc4fbaaf583e788e684f5bed42a Mon Sep 17 00:00:00 2001
+From dfaf7b595acf3717a5ccab00efa390e4e7a962d0 Mon Sep 17 00:00:00 2001
 From: 12101111 <w12101111@gmail.com>
 Date: Sun, 4 Jan 2026 21:35:18 +0800
 Subject: [PATCH 09/14] Add support for riscv64, loong64

@@ -1,4 +1,4 @@
-From 1f170a13b9e9b77144c9bb82fbd1e3b75d1ebee7 Mon Sep 17 00:00:00 2001
+From 0aaa22c6dff1e4ad14651cd0d926a52a472709f5 Mon Sep 17 00:00:00 2001
 From: 12101111 <w12101111@gmail.com>
 Date: Sun, 15 Nov 2026 15:51:11 +0800
 Subject: [PATCH 03/14] Don't configure git in postinstall
@@ -8,10 +8,10 @@ Subject: [PATCH 03/14] Don't configure git in postinstall
  1 file changed, 3 deletions(-)
 
 diff --git a/build/npm/postinstall.ts b/build/npm/postinstall.ts
-index a2a222702aa..06dbe02cb6b 100644
+index 4446e4d9efe..74804a767ea 100644
 --- a/build/npm/postinstall.ts
 +++ b/build/npm/postinstall.ts
-@@ -270,9 +270,6 @@ async function main() {
+@@ -272,9 +272,6 @@ async function main() {
  	log('.', `Running ${parallelTasks.length} pnpm installs with concurrency ${concurrency}...`);
  	await runWithConcurrency(parallelTasks, concurrency);
  

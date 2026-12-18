@@ -1,4 +1,4 @@
-From d7d666053b33fbe765db4824bd71a58a6c1ff448 Mon Sep 17 00:00:00 2001
+From 415a88c041969287927de94bd75f73d2f0602b1e Mon Sep 17 00:00:00 2001
 From: 12101111 <w12101111@gmail.com>
 Date: Sun, 15 Nov 2026 15:56:19 +0800
 Subject: [PATCH 12/14] skip npm version check
@@ -8,10 +8,10 @@ Subject: [PATCH 12/14] skip npm version check
  1 file changed, 1 deletion(-)
 
 diff --git a/build/npm/preinstall.ts b/build/npm/preinstall.ts
-index 3e7a0bc4975..962ecf6ebb6 100644
+index 04192f6602a..d21d16ae542 100644
 --- a/build/npm/preinstall.ts
 +++ b/build/npm/preinstall.ts
-@@ -13,7 +13,6 @@ import { readNativeBuildConfig } from './pnpm/nativeBuildEnv.ts';
+@@ -13,7 +13,6 @@ import { headerOverlayDir, readNativeBuildConfig } from './pnpm/nativeBuildEnv.t
  if (!process.env.npm_config_node_gyp) {
  	// pnpm passes the node-gyp that it builds native modules with to the scripts it runs.
  	console.error('\x1b[1;31m*** Run this script with `pnpm run preinstall`: it installs the headers with the node-gyp that pnpm passes in npm_config_node_gyp ***\x1b[0;0m');

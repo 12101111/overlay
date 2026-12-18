@@ -1,4 +1,4 @@
-From 09120954958d4e01633068131a9499f92b5d0ff6 Mon Sep 17 00:00:00 2001
+From 7395ce70281bb7c074e11c4df6eb9f3176ad1ab2 Mon Sep 17 00:00:00 2001
 From: 12101111 <w12101111@gmail.com>
 Date: Sat, 26 Sep 2026 16:34:48 +0800
 Subject: [PATCH 02/14] Don't download bundle marketplace extensions in gulp

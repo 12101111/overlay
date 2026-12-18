@@ -1,4 +1,4 @@
-From d8297b8bac36b16d8d117fba74ffaab8771c2b68 Mon Sep 17 00:00:00 2001
+From 855975ad4656953b74998bc1cc43ae7daca72b83 Mon Sep 17 00:00:00 2001
 From: 12101111 <w12101111@gmail.com>
 Date: Sat, 3 Feb 2024 11:34:33 +0800
 Subject: [PATCH 06/14] Fix cli script

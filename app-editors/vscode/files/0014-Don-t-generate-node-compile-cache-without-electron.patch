@@ -1,4 +1,4 @@
-From 8254137416f7fe7f20de3e0440851c89d1a37ed3 Mon Sep 17 00:00:00 2001
+From bfb7095315d6cca3b22319e7ef5676c6bd8803ce Mon Sep 17 00:00:00 2001
 From: 12101111 <w12101111@gmail.com>
 Date: Sun, 15 Nov 2026 17:10:00 +0800
 Subject: [PATCH 14/14] Don't generate node compile cache without electron

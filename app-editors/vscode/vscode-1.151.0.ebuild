@@ -15,7 +15,7 @@ LICENSE="MIT"
 SLOT="0"
 IUSE="system-ripgrep savedconfig builtin-extensions"
 
-COMMIT="c1c08d4bc39acf595a956a93846b9cd257d466af"
+COMMIT="b0a88f1ae0e77a6c2f8c67a67ff4f514ab307a97"
 
 RG_PREBUILT="https://github.com/microsoft/ripgrep-prebuilt/releases/download"
 # https://github.com/microsoft/vscode-ripgrep/blob/v1.17.0/lib/postinstall.js#L21
@@ -30,7 +30,7 @@ ELECTRON_SLOT="${ELECTRON_VERSION%%[.+]*}"
 # jq -r '.builtInExtensions[] | .name +":"+ .version' product.json | sed -r 's/([^\.]*)\.([a-z0-9\-]*)\:([0-9\.]*)/["\2"]="\3"/g'
 declare -A BUILTINEXTS=(
 ["js-debug-companion"]="1.1.3"
-["js-debug"]="1.140.1"
+["js-debug"]="1.151.0"
 ["vscode-js-profile-table"]="1.0.11"
 )
 
@@ -109,14 +109,16 @@ https://registry.npmjs.org/@azure/msal-browser/-/msal-browser-5.11.0.tgz
 https://registry.npmjs.org/@azure/msal-common/-/msal-common-15.17.0.tgz
 https://registry.npmjs.org/@azure/msal-common/-/msal-common-15.6.0.tgz
 https://registry.npmjs.org/@azure/msal-common/-/msal-common-16.11.1.tgz
-https://registry.npmjs.org/@azure/msal-common/-/msal-common-16.16.1.tgz
+https://registry.npmjs.org/@azure/msal-common/-/msal-common-16.11.3.tgz
+https://registry.npmjs.org/@azure/msal-common/-/msal-common-16.13.0.tgz
+https://registry.npmjs.org/@azure/msal-common/-/msal-common-16.17.0.tgz
 https://registry.npmjs.org/@azure/msal-common/-/msal-common-16.6.2.tgz
 https://registry.npmjs.org/@azure/msal-node-extensions/-/msal-node-extensions-5.3.2.tgz
 https://registry.npmjs.org/@azure/msal-node-runtime/-/msal-node-runtime-0.20.1.tgz
 https://registry.npmjs.org/@azure/msal-node/-/msal-node-3.8.10.tgz
-https://registry.npmjs.org/@azure/msal-node/-/msal-node-5.2.2.tgz
-https://registry.npmjs.org/@azure/msal-node/-/msal-node-5.4.0.tgz
-https://registry.npmjs.org/@azure/msal-node/-/msal-node-7.2.1.tgz
+https://registry.npmjs.org/@azure/msal-node/-/msal-node-5.4.3.tgz
+https://registry.npmjs.org/@azure/msal-node/-/msal-node-5.6.0.tgz
+https://registry.npmjs.org/@azure/msal-node/-/msal-node-7.2.3.tgz
 https://registry.npmjs.org/@azure/opentelemetry-instrumentation-azure-sdk/-/opentelemetry-instrumentation-azure-sdk-1.0.0.tgz
 https://registry.npmjs.org/@azure/storage-blob/-/storage-blob-12.25.0.tgz
 https://registry.npmjs.org/@azure/storage-blob/-/storage-blob-12.31.0.tgz
@@ -170,11 +172,8 @@ https://registry.npmjs.org/@emmetio/math-expression/-/math-expression-1.0.5.tgz
 https://registry.npmjs.org/@emmetio/scanner/-/scanner-1.0.4.tgz
 https://registry.npmjs.org/@emmetio/stream-reader-utils/-/stream-reader-utils-0.1.0.tgz
 https://registry.npmjs.org/@emmetio/stream-reader/-/stream-reader-2.2.0.tgz
-https://registry.npmjs.org/@emnapi/core/-/core-1.10.0.tgz
 https://registry.npmjs.org/@emnapi/core/-/core-1.11.1.tgz
-https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.10.0.tgz
 https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.11.1.tgz
-https://registry.npmjs.org/@emnapi/wasi-threads/-/wasi-threads-1.2.1.tgz
 https://registry.npmjs.org/@emnapi/wasi-threads/-/wasi-threads-1.2.2.tgz
 https://registry.npmjs.org/@emotion/hash/-/hash-0.9.2.tgz
 https://registry.npmjs.org/@enonic/fnv-plus/-/fnv-plus-1.3.0.tgz
@@ -278,7 +277,7 @@ https://registry.npmjs.org/@gulpjs/to-absolute-glob/-/to-absolute-glob-4.0.0.tgz
 https://registry.npmjs.org/@headlessui/react/-/react-2.2.10.tgz
 https://registry.npmjs.org/@headlessui/tailwindcss/-/tailwindcss-0.2.2.tgz
 https://registry.npmjs.org/@hediet/node-reload/-/node-reload-0.8.0.tgz
-https://registry.npmjs.org/@hono/node-server/-/node-server-1.19.17.tgz
+https://registry.npmjs.org/@hono/node-server/-/node-server-2.1.11.tgz
 https://registry.npmjs.org/@hpke/common/-/common-1.10.1.tgz
 https://registry.npmjs.org/@hpke/core/-/core-1.9.0.tgz
 https://registry.npmjs.org/@humanwhocodes/gitignore-to-minimatch/-/gitignore-to-minimatch-1.0.2.tgz
@@ -291,7 +290,6 @@ https://registry.npmjs.org/@internationalized/number/-/number-3.6.6.tgz
 https://registry.npmjs.org/@internationalized/string/-/string-3.2.8.tgz
 https://registry.npmjs.org/@isaacs/cliui/-/cliui-8.0.2.tgz
 https://registry.npmjs.org/@isaacs/fs-minipass/-/fs-minipass-4.0.1.tgz
-https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz
 https://registry.npmjs.org/@istanbuljs/load-nyc-config/-/load-nyc-config-1.1.0.tgz
 https://registry.npmjs.org/@istanbuljs/schema/-/schema-0.1.3.tgz
 https://registry.npmjs.org/@jest/schemas/-/schemas-29.6.3.tgz
@@ -340,11 +338,11 @@ https://registry.npmjs.org/@microsoft/applicationinsights-shims/-/applicationins
 https://registry.npmjs.org/@microsoft/applicationinsights-web-basic/-/applicationinsights-web-basic-3.3.10.tgz
 https://registry.npmjs.org/@microsoft/applicationinsights-web-basic/-/applicationinsights-web-basic-3.3.4.tgz
 https://registry.npmjs.org/@microsoft/applicationinsights-web-snippet/-/applicationinsights-web-snippet-1.0.1.tgz
-https://registry.npmjs.org/@microsoft/copilot-sdk-linux-arm64/-/copilot-sdk-linux-arm64-2.0.10-unstable.48192117278.g64d038d.tgz
-https://registry.npmjs.org/@microsoft/copilot-sdk-linux-x64/-/copilot-sdk-linux-x64-2.0.10-unstable.48192117278.g64d038d.tgz
-https://registry.npmjs.org/@microsoft/copilot-sdk-linuxmusl-arm64/-/copilot-sdk-linuxmusl-arm64-2.0.10-unstable.48192117278.g64d038d.tgz
-https://registry.npmjs.org/@microsoft/copilot-sdk-linuxmusl-x64/-/copilot-sdk-linuxmusl-x64-2.0.10-unstable.48192117278.g64d038d.tgz
-https://registry.npmjs.org/@microsoft/copilot-sdk/-/copilot-sdk-2.0.10-unstable.48192117278.g64d038d.tgz
+https://registry.npmjs.org/@microsoft/copilot-sdk-linux-arm64/-/copilot-sdk-linux-arm64-2.0.12-unstable.49385676310.g5d55d6d.tgz
+https://registry.npmjs.org/@microsoft/copilot-sdk-linux-x64/-/copilot-sdk-linux-x64-2.0.12-unstable.49385676310.g5d55d6d.tgz
+https://registry.npmjs.org/@microsoft/copilot-sdk-linuxmusl-arm64/-/copilot-sdk-linuxmusl-arm64-2.0.12-unstable.49385676310.g5d55d6d.tgz
+https://registry.npmjs.org/@microsoft/copilot-sdk-linuxmusl-x64/-/copilot-sdk-linuxmusl-x64-2.0.12-unstable.49385676310.g5d55d6d.tgz
+https://registry.npmjs.org/@microsoft/copilot-sdk/-/copilot-sdk-2.0.12-unstable.49385676310.g5d55d6d.tgz
 https://registry.npmjs.org/@microsoft/dev-tunnels-connections/-/dev-tunnels-connections-1.3.61.tgz
 https://registry.npmjs.org/@microsoft/dev-tunnels-contracts/-/dev-tunnels-contracts-1.3.61.tgz
 https://registry.npmjs.org/@microsoft/dev-tunnels-management/-/dev-tunnels-management-1.3.61.tgz
@@ -357,8 +355,7 @@ https://registry.npmjs.org/@microsoft/fast-foundation/-/fast-foundation-2.50.0.t
 https://registry.npmjs.org/@microsoft/fast-react-wrapper/-/fast-react-wrapper-0.3.25.tgz
 https://registry.npmjs.org/@microsoft/fast-web-utilities/-/fast-web-utilities-5.4.1.tgz
 https://registry.npmjs.org/@microsoft/tiktokenizer/-/tiktokenizer-1.0.10.tgz
-https://registry.npmjs.org/@modelcontextprotocol/sdk/-/sdk-1.29.0.tgz
-https://registry.npmjs.org/@modelcontextprotocol/sdk/-/sdk-1.30.0.tgz
+https://registry.npmjs.org/@modelcontextprotocol/sdk/-/sdk-1.32.2.tgz
 https://registry.npmjs.org/@napi-rs/canvas-linux-arm64-gnu/-/canvas-linux-arm64-gnu-0.1.100.tgz
 https://registry.npmjs.org/@napi-rs/canvas-linux-arm64-musl/-/canvas-linux-arm64-musl-0.1.100.tgz
 https://registry.npmjs.org/@napi-rs/canvas-linux-riscv64-gnu/-/canvas-linux-riscv64-gnu-0.1.100.tgz
@@ -371,32 +368,34 @@ https://registry.npmjs.org/@napi-rs/keyring-linux-riscv64-gnu/-/keyring-linux-ri
 https://registry.npmjs.org/@napi-rs/keyring-linux-x64-gnu/-/keyring-linux-x64-gnu-1.3.0.tgz
 https://registry.npmjs.org/@napi-rs/keyring-linux-x64-musl/-/keyring-linux-x64-musl-1.3.0.tgz
 https://registry.npmjs.org/@napi-rs/keyring/-/keyring-1.3.0.tgz
-https://registry.npmjs.org/@napi-rs/wasm-runtime/-/wasm-runtime-1.1.5.tgz
 https://registry.npmjs.org/@napi-rs/wasm-runtime/-/wasm-runtime-1.1.6.tgz
 https://registry.npmjs.org/@nevware21/ts-async/-/ts-async-0.5.4.tgz
 https://registry.npmjs.org/@nevware21/ts-utils/-/ts-utils-0.14.0.tgz
-https://registry.npmjs.org/@nodable/entities/-/entities-2.1.0.tgz
+https://registry.npmjs.org/@nodable/entities/-/entities-3.1.0.tgz
 https://registry.npmjs.org/@nodelib/fs.scandir/-/fs.scandir-2.1.5.tgz
 https://registry.npmjs.org/@nodelib/fs.stat/-/fs.stat-2.0.5.tgz
 https://registry.npmjs.org/@nodelib/fs.walk/-/fs.walk-1.2.8.tgz
+https://registry.npmjs.org/@novnc/novnc/-/novnc-1.7.0.tgz
 https://registry.npmjs.org/@octokit/auth-token/-/auth-token-6.0.0.tgz
 https://registry.npmjs.org/@octokit/core/-/core-7.0.3.tgz
-https://registry.npmjs.org/@octokit/endpoint/-/endpoint-11.0.0.tgz
+https://registry.npmjs.org/@octokit/endpoint/-/endpoint-11.0.6.tgz
 https://registry.npmjs.org/@octokit/endpoint/-/endpoint-7.0.2.tgz
 https://registry.npmjs.org/@octokit/graphql/-/graphql-5.0.6.tgz
 https://registry.npmjs.org/@octokit/graphql/-/graphql-9.0.1.tgz
 https://registry.npmjs.org/@octokit/openapi-types/-/openapi-types-13.10.0.tgz
 https://registry.npmjs.org/@octokit/openapi-types/-/openapi-types-18.1.1.tgz
 https://registry.npmjs.org/@octokit/openapi-types/-/openapi-types-25.1.0.tgz
+https://registry.npmjs.org/@octokit/openapi-types/-/openapi-types-29.0.1.tgz
 https://registry.npmjs.org/@octokit/plugin-paginate-rest/-/plugin-paginate-rest-13.1.1.tgz
 https://registry.npmjs.org/@octokit/plugin-request-log/-/plugin-request-log-6.0.0.tgz
 https://registry.npmjs.org/@octokit/plugin-rest-endpoint-methods/-/plugin-rest-endpoint-methods-16.0.0.tgz
 https://registry.npmjs.org/@octokit/request-error/-/request-error-3.0.3.tgz
-https://registry.npmjs.org/@octokit/request-error/-/request-error-7.0.0.tgz
-https://registry.npmjs.org/@octokit/request/-/request-10.0.3.tgz
+https://registry.npmjs.org/@octokit/request-error/-/request-error-7.1.2.tgz
+https://registry.npmjs.org/@octokit/request/-/request-10.0.19.tgz
 https://registry.npmjs.org/@octokit/request/-/request-6.2.8.tgz
 https://registry.npmjs.org/@octokit/rest/-/rest-22.0.0.tgz
 https://registry.npmjs.org/@octokit/types/-/types-14.1.0.tgz
+https://registry.npmjs.org/@octokit/types/-/types-18.0.0.tgz
 https://registry.npmjs.org/@octokit/types/-/types-7.4.0.tgz
 https://registry.npmjs.org/@octokit/types/-/types-9.3.2.tgz
 https://registry.npmjs.org/@openai/codex/-/codex-0.170.0-linux-arm64.tgz
@@ -409,6 +408,7 @@ https://registry.npmjs.org/@opentelemetry/api/-/api-1.0.3.tgz
 https://registry.npmjs.org/@opentelemetry/api/-/api-1.9.0.tgz
 https://registry.npmjs.org/@opentelemetry/context-async-hooks/-/context-async-hooks-2.8.0.tgz
 https://registry.npmjs.org/@opentelemetry/core/-/core-1.30.1.tgz
+https://registry.npmjs.org/@opentelemetry/core/-/core-2.12.1.tgz
 https://registry.npmjs.org/@opentelemetry/core/-/core-2.5.1.tgz
 https://registry.npmjs.org/@opentelemetry/core/-/core-2.8.0.tgz
 https://registry.npmjs.org/@opentelemetry/exporter-logs-otlp-grpc/-/exporter-logs-otlp-grpc-0.219.0.tgz
@@ -438,7 +438,7 @@ https://registry.npmjs.org/@opentelemetry/semantic-conventions/-/semantic-conven
 https://registry.npmjs.org/@opentelemetry/semantic-conventions/-/semantic-conventions-1.39.0.tgz
 https://registry.npmjs.org/@oxc-project/runtime/-/runtime-0.101.0.tgz
 https://registry.npmjs.org/@oxc-project/types/-/types-0.101.0.tgz
-https://registry.npmjs.org/@oxc-project/types/-/types-0.133.0.tgz
+https://registry.npmjs.org/@oxc-project/types/-/types-0.160.0.tgz
 https://registry.npmjs.org/@oxlint-tsgolint/linux-arm64/-/linux-arm64-7.0.2005.tgz
 https://registry.npmjs.org/@oxlint-tsgolint/linux-x64/-/linux-x64-7.0.2005.tgz
 https://registry.npmjs.org/@oxlint/binding-linux-arm64-gnu/-/binding-linux-arm64-gnu-1.90.0.tgz
@@ -467,13 +467,13 @@ https://registry.npmjs.org/@react-aria/focus/-/focus-3.22.0.tgz
 https://registry.npmjs.org/@react-aria/interactions/-/interactions-3.28.0.tgz
 https://registry.npmjs.org/@react-types/shared/-/shared-3.34.0.tgz
 https://registry.npmjs.org/@rolldown/binding-linux-arm64-gnu/-/binding-linux-arm64-gnu-1.0.0-beta.53.tgz
-https://registry.npmjs.org/@rolldown/binding-linux-arm64-gnu/-/binding-linux-arm64-gnu-1.0.3.tgz
+https://registry.npmjs.org/@rolldown/binding-linux-arm64-gnu/-/binding-linux-arm64-gnu-1.3.4.tgz
 https://registry.npmjs.org/@rolldown/binding-linux-arm64-musl/-/binding-linux-arm64-musl-1.0.0-beta.53.tgz
-https://registry.npmjs.org/@rolldown/binding-linux-arm64-musl/-/binding-linux-arm64-musl-1.0.3.tgz
+https://registry.npmjs.org/@rolldown/binding-linux-arm64-musl/-/binding-linux-arm64-musl-1.3.4.tgz
 https://registry.npmjs.org/@rolldown/binding-linux-x64-gnu/-/binding-linux-x64-gnu-1.0.0-beta.53.tgz
-https://registry.npmjs.org/@rolldown/binding-linux-x64-gnu/-/binding-linux-x64-gnu-1.0.3.tgz
+https://registry.npmjs.org/@rolldown/binding-linux-x64-gnu/-/binding-linux-x64-gnu-1.3.4.tgz
 https://registry.npmjs.org/@rolldown/binding-linux-x64-musl/-/binding-linux-x64-musl-1.0.0-beta.53.tgz
-https://registry.npmjs.org/@rolldown/binding-linux-x64-musl/-/binding-linux-x64-musl-1.0.3.tgz
+https://registry.npmjs.org/@rolldown/binding-linux-x64-musl/-/binding-linux-x64-musl-1.3.4.tgz
 https://registry.npmjs.org/@rolldown/pluginutils/-/pluginutils-1.0.0-beta.53.tgz
 https://registry.npmjs.org/@rolldown/pluginutils/-/pluginutils-1.0.1.tgz
 https://registry.npmjs.org/@rollup/rollup-linux-arm64-gnu/-/rollup-linux-arm64-gnu-4.59.0.tgz
@@ -534,7 +534,6 @@ https://registry.npmjs.org/@tokenizer/inflate/-/inflate-0.4.1.tgz
 https://registry.npmjs.org/@tokenizer/token/-/token-0.3.0.tgz
 https://registry.npmjs.org/@tootallnate/once/-/once-3.0.1.tgz
 https://registry.npmjs.org/@ts-morph/common/-/common-0.26.1.tgz
-https://registry.npmjs.org/@tybys/wasm-util/-/wasm-util-0.10.2.tgz
 https://registry.npmjs.org/@tybys/wasm-util/-/wasm-util-0.10.3.tgz
 https://registry.npmjs.org/@types/babel__generator/-/babel__generator-7.6.8.tgz
 https://registry.npmjs.org/@types/body-parser/-/body-parser-1.19.6.tgz
@@ -727,7 +726,7 @@ https://registry.npmjs.org/@vscode/component-explorer/-/component-explorer-0.2.1
 https://registry.npmjs.org/@vscode/copilot-api/-/copilot-api-0.5.2.tgz
 https://registry.npmjs.org/@vscode/deviceid/-/deviceid-0.1.5.tgz
 https://registry.npmjs.org/@vscode/diff/-/diff-0.0.2-0.tgz
-https://registry.npmjs.org/@vscode/diff/-/diff-0.0.2-175.tgz
+https://registry.npmjs.org/@vscode/diff/-/diff-0.0.2-176.tgz
 https://registry.npmjs.org/@vscode/emmet-helper/-/emmet-helper-2.11.0.tgz
 https://registry.npmjs.org/@vscode/extension-telemetry/-/extension-telemetry-0.9.8.tgz
 https://registry.npmjs.org/@vscode/extension-telemetry/-/extension-telemetry-0.9.9.tgz
@@ -742,7 +741,7 @@ https://registry.npmjs.org/@vscode/iconv-lite-umd/-/iconv-lite-umd-0.7.1.tgz
 https://registry.npmjs.org/@vscode/l10n-dev/-/l10n-dev-0.0.35.tgz
 https://registry.npmjs.org/@vscode/l10n/-/l10n-0.0.11.tgz
 https://registry.npmjs.org/@vscode/l10n/-/l10n-0.0.18.tgz
-https://registry.npmjs.org/@vscode/markdown-editor/-/markdown-editor-0.0.2-193.tgz
+https://registry.npmjs.org/@vscode/markdown-editor/-/markdown-editor-0.0.2-198.tgz
 https://registry.npmjs.org/@vscode/markdown-it-katex/-/markdown-it-katex-1.1.1.tgz
 https://registry.npmjs.org/@vscode/markdown-it-katex/-/markdown-it-katex-1.1.2.tgz
 https://registry.npmjs.org/@vscode/native-watchdog/-/native-watchdog-1.4.6.tgz
@@ -754,7 +753,7 @@ https://registry.npmjs.org/@vscode/os-proxy-resolver-linux-x64-musl/-/os-proxy-r
 https://registry.npmjs.org/@vscode/os-proxy-resolver/-/os-proxy-resolver-0.4.0.tgz
 https://registry.npmjs.org/@vscode/policy-watcher/-/policy-watcher-1.7.0.tgz
 https://registry.npmjs.org/@vscode/prompt-tsx/-/prompt-tsx-0.4.0-alpha.8.tgz
-https://registry.npmjs.org/@vscode/proxy-agent/-/proxy-agent-0.46.0.tgz
+https://registry.npmjs.org/@vscode/proxy-agent/-/proxy-agent-0.47.0.tgz
 https://registry.npmjs.org/@vscode/ripgrep-universal/-/ripgrep-universal-1.18.0.tgz
 https://registry.npmjs.org/@vscode/ripgrep/-/ripgrep-1.17.1.tgz
 https://registry.npmjs.org/@vscode/rollup-plugin-esm-url/-/rollup-plugin-esm-url-1.0.1-1.tgz
@@ -864,6 +863,7 @@ https://registry.npmjs.org/antlr4/-/antlr4-4.11.0.tgz
 https://registry.npmjs.org/any-promise/-/any-promise-1.3.0.tgz
 https://registry.npmjs.org/anymatch/-/anymatch-2.0.0.tgz
 https://registry.npmjs.org/anymatch/-/anymatch-3.1.3.tgz
+https://registry.npmjs.org/anynum/-/anynum-1.0.1.tgz
 https://registry.npmjs.org/append-buffer/-/append-buffer-1.0.2.tgz
 https://registry.npmjs.org/applicationinsights/-/applicationinsights-2.9.8.tgz
 https://registry.npmjs.org/archy/-/archy-1.0.0.tgz
@@ -940,7 +940,7 @@ https://registry.npmjs.org/bindings/-/bindings-1.5.0.tgz
 https://registry.npmjs.org/bl/-/bl-4.1.0.tgz
 https://registry.npmjs.org/bl/-/bl-5.1.0.tgz
 https://registry.npmjs.org/bn.js/-/bn.js-4.12.3.tgz
-https://registry.npmjs.org/body-parser/-/body-parser-2.3.0.tgz
+https://registry.npmjs.org/body-parser/-/body-parser-2.4.0.tgz
 https://registry.npmjs.org/boolbase/-/boolbase-1.0.0.tgz
 https://registry.npmjs.org/boolean/-/boolean-3.1.2.tgz
 https://registry.npmjs.org/boundary/-/boundary-2.0.0.tgz
@@ -1055,6 +1055,8 @@ https://registry.npmjs.org/config-chain/-/config-chain-1.1.12.tgz
 https://registry.npmjs.org/content-disposition/-/content-disposition-1.0.1.tgz
 https://registry.npmjs.org/content-type/-/content-type-1.0.5.tgz
 https://registry.npmjs.org/content-type/-/content-type-2.0.0.tgz
+https://registry.npmjs.org/content-type/-/content-type-2.1.0.tgz
+https://registry.npmjs.org/content-type/-/content-type-3.1.1.tgz
 https://registry.npmjs.org/continuation-local-storage/-/continuation-local-storage-3.2.1.tgz
 https://registry.npmjs.org/convert-source-map/-/convert-source-map-1.7.0.tgz
 https://registry.npmjs.org/convert-source-map/-/convert-source-map-2.0.0.tgz
@@ -1070,8 +1072,8 @@ https://registry.npmjs.org/cose-base/-/cose-base-1.0.3.tgz
 https://registry.npmjs.org/cose-base/-/cose-base-2.2.0.tgz
 https://registry.npmjs.org/cpu-features/-/cpu-features-0.0.10.tgz
 https://registry.npmjs.org/cross-spawn-windows-exe/-/cross-spawn-windows-exe-1.2.0.tgz
-https://registry.npmjs.org/cross-spawn/-/cross-spawn-6.0.6.tgz
-https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz
+https://registry.npmjs.org/cross-spawn/-/cross-spawn-6.0.10.tgz
+https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz
 https://registry.npmjs.org/crypt/-/crypt-0.0.2.tgz
 https://registry.npmjs.org/cson-parser/-/cson-parser-4.0.9.tgz
 https://registry.npmjs.org/css-loader/-/css-loader-6.11.0.tgz
@@ -1188,7 +1190,7 @@ https://registry.npmjs.org/diagnostic-channel-publishers/-/diagnostic-channel-pu
 https://registry.npmjs.org/diagnostic-channel/-/diagnostic-channel-1.1.1.tgz
 https://registry.npmjs.org/diff/-/diff-5.2.2.tgz
 https://registry.npmjs.org/diff/-/diff-7.0.0.tgz
-https://registry.npmjs.org/diff/-/diff-8.0.3.tgz
+https://registry.npmjs.org/diff/-/diff-8.0.4.tgz
 https://registry.npmjs.org/diffie-hellman/-/diffie-hellman-5.0.3.tgz
 https://registry.npmjs.org/dir-compare/-/dir-compare-4.2.0.tgz
 https://registry.npmjs.org/dom-helpers/-/dom-helpers-5.2.1.tgz
@@ -1197,8 +1199,7 @@ https://registry.npmjs.org/dom-serializer/-/dom-serializer-2.0.0.tgz
 https://registry.npmjs.org/domelementtype/-/domelementtype-2.3.0.tgz
 https://registry.npmjs.org/domhandler/-/domhandler-4.3.1.tgz
 https://registry.npmjs.org/domhandler/-/domhandler-5.0.3.tgz
-https://registry.npmjs.org/dompurify/-/dompurify-3.4.16.tgz
-https://registry.npmjs.org/dompurify/-/dompurify-3.4.17.tgz
+https://registry.npmjs.org/dompurify/-/dompurify-3.5.0.tgz
 https://registry.npmjs.org/domutils/-/domutils-2.8.0.tgz
 https://registry.npmjs.org/domutils/-/domutils-3.2.2.tgz
 https://registry.npmjs.org/dotenv/-/dotenv-17.2.0.tgz
@@ -1213,7 +1214,7 @@ https://registry.npmjs.org/editions/-/editions-6.22.0.tgz
 https://registry.npmjs.org/editorconfig/-/editorconfig-0.15.2.tgz
 https://registry.npmjs.org/ee-first/-/ee-first-1.1.1.tgz
 https://registry.npmjs.org/electron-to-chromium/-/electron-to-chromium-1.5.426.tgz
-https://registry.npmjs.org/electron/-/electron-42.10.0.tgz
+https://registry.npmjs.org/electron/-/electron-42.11.18.tgz
 https://registry.npmjs.org/elkjs/-/elkjs-0.9.3.tgz
 https://registry.npmjs.org/embla-carousel-autoplay/-/embla-carousel-autoplay-8.6.0.tgz
 https://registry.npmjs.org/embla-carousel-fade/-/embla-carousel-fade-8.6.0.tgz
@@ -1292,18 +1293,15 @@ https://registry.npmjs.org/extend/-/extend-3.0.2.tgz
 https://registry.npmjs.org/extglob/-/extglob-2.0.4.tgz
 https://registry.npmjs.org/extract-zip/-/extract-zip-2.0.1.tgz
 https://registry.npmjs.org/fancy-log/-/fancy-log-1.3.3.tgz
-https://registry.npmjs.org/fast-content-type-parse/-/fast-content-type-parse-3.0.0.tgz
 https://registry.npmjs.org/fast-deep-equal/-/fast-deep-equal-3.1.3.tgz
 https://registry.npmjs.org/fast-fifo/-/fast-fifo-1.3.2.tgz
 https://registry.npmjs.org/fast-glob/-/fast-glob-3.3.2.tgz
 https://registry.npmjs.org/fast-json-stable-stringify/-/fast-json-stable-stringify-2.1.0.tgz
 https://registry.npmjs.org/fast-levenshtein/-/fast-levenshtein-1.1.4.tgz
 https://registry.npmjs.org/fast-plist/-/fast-plist-0.1.2.tgz
-https://registry.npmjs.org/fast-uri/-/fast-uri-3.1.8.tgz
-https://registry.npmjs.org/fast-xml-builder/-/fast-xml-builder-1.1.9.tgz
-https://registry.npmjs.org/fast-xml-builder/-/fast-xml-builder-1.2.0.tgz
-https://registry.npmjs.org/fast-xml-parser/-/fast-xml-parser-5.7.3.tgz
-https://registry.npmjs.org/fast-xml-parser/-/fast-xml-parser-5.8.0.tgz
+https://registry.npmjs.org/fast-uri/-/fast-uri-3.1.9.tgz
+https://registry.npmjs.org/fast-xml-builder/-/fast-xml-builder-1.3.2.tgz
+https://registry.npmjs.org/fast-xml-parser/-/fast-xml-parser-5.12.1.tgz
 https://registry.npmjs.org/fastest-levenshtein/-/fastest-levenshtein-1.0.16.tgz
 https://registry.npmjs.org/fastq/-/fastq-1.20.1.tgz
 https://registry.npmjs.org/fault/-/fault-2.0.1.tgz
@@ -1327,7 +1325,7 @@ https://registry.npmjs.org/first-chunk-stream/-/first-chunk-stream-2.0.0.tgz
 https://registry.npmjs.org/flagged-respawn/-/flagged-respawn-1.0.1.tgz
 https://registry.npmjs.org/flat/-/flat-5.0.2.tgz
 https://registry.npmjs.org/flush-write-stream/-/flush-write-stream-1.1.1.tgz
-https://registry.npmjs.org/follow-redirects/-/follow-redirects-1.16.1.tgz
+https://registry.npmjs.org/follow-redirects/-/follow-redirects-1.16.3.tgz
 https://registry.npmjs.org/for-each/-/for-each-0.3.5.tgz
 https://registry.npmjs.org/for-in/-/for-in-1.0.2.tgz
 https://registry.npmjs.org/for-own/-/for-own-1.0.0.tgz
@@ -1380,9 +1378,7 @@ https://registry.npmjs.org/glob-to-regexp/-/glob-to-regexp-0.4.1.tgz
 https://registry.npmjs.org/glob-watcher/-/glob-watcher-5.0.5.tgz
 https://registry.npmjs.org/glob/-/glob-10.5.0.tgz
 https://registry.npmjs.org/glob/-/glob-11.1.0.tgz
-https://registry.npmjs.org/glob/-/glob-14.0.6.tgz
 https://registry.npmjs.org/glob/-/glob-5.0.15.tgz
-https://registry.npmjs.org/glob/-/glob-7.1.6.tgz
 https://registry.npmjs.org/glob/-/glob-7.2.3.tgz
 https://registry.npmjs.org/glob/-/glob-8.1.0.tgz
 https://registry.npmjs.org/global-agent/-/global-agent-3.0.0.tgz
@@ -1434,8 +1430,7 @@ https://registry.npmjs.org/he/-/he-1.2.0.tgz
 https://registry.npmjs.org/highlight.js/-/highlight.js-11.11.1.tgz
 https://registry.npmjs.org/highlight.js/-/highlight.js-11.8.0.tgz
 https://registry.npmjs.org/homedir-polyfill/-/homedir-polyfill-1.0.3.tgz
-https://registry.npmjs.org/hono/-/hono-4.13.13.tgz
-https://registry.npmjs.org/hono/-/hono-4.13.7.tgz
+https://registry.npmjs.org/hono/-/hono-4.13.23.tgz
 https://registry.npmjs.org/hosted-git-info/-/hosted-git-info-2.8.9.tgz
 https://registry.npmjs.org/hosted-git-info/-/hosted-git-info-4.1.0.tgz
 https://registry.npmjs.org/html-encoding-sniffer/-/html-encoding-sniffer-6.0.0.tgz
@@ -1458,6 +1453,7 @@ https://registry.npmjs.org/https-proxy-agent/-/https-proxy-agent-7.0.6.tgz
 https://registry.npmjs.org/https-proxy-agent/-/https-proxy-agent-9.1.0.tgz
 https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.6.3.tgz
 https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.7.2.tgz
+https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.7.3.tgz
 https://registry.npmjs.org/icss-utils/-/icss-utils-5.1.0.tgz
 https://registry.npmjs.org/ieee754/-/ieee754-1.2.1.tgz
 https://registry.npmjs.org/ignore-by-default/-/ignore-by-default-1.0.1.tgz
@@ -1477,8 +1473,8 @@ https://registry.npmjs.org/internmap/-/internmap-2.0.3.tgz
 https://registry.npmjs.org/interpret/-/interpret-1.4.0.tgz
 https://registry.npmjs.org/interpret/-/interpret-3.1.1.tgz
 https://registry.npmjs.org/invert-kv/-/invert-kv-1.0.0.tgz
-https://registry.npmjs.org/ip-address/-/ip-address-10.7.2.tgz
 https://registry.npmjs.org/ip-address/-/ip-address-10.7.4.tgz
+https://registry.npmjs.org/ip-address/-/ip-address-10.7.7.tgz
 https://registry.npmjs.org/ipaddr.js/-/ipaddr.js-1.9.1.tgz
 https://registry.npmjs.org/is-absolute/-/is-absolute-1.0.0.tgz
 https://registry.npmjs.org/is-accessor-descriptor/-/is-accessor-descriptor-0.1.6.tgz
@@ -1545,6 +1541,7 @@ https://registry.npmjs.org/is-unc-path/-/is-unc-path-1.0.0.tgz
 https://registry.npmjs.org/is-unicode-supported/-/is-unicode-supported-0.1.0.tgz
 https://registry.npmjs.org/is-unicode-supported/-/is-unicode-supported-1.3.0.tgz
 https://registry.npmjs.org/is-unicode-supported/-/is-unicode-supported-2.1.0.tgz
+https://registry.npmjs.org/is-unsafe/-/is-unsafe-2.0.3.tgz
 https://registry.npmjs.org/is-utf8/-/is-utf8-0.2.1.tgz
 https://registry.npmjs.org/is-valid-glob/-/is-valid-glob-1.0.0.tgz
 https://registry.npmjs.org/is-weakmap/-/is-weakmap-2.0.2.tgz
@@ -1574,7 +1571,6 @@ https://registry.npmjs.org/istextorbinary/-/istextorbinary-9.5.0.tgz
 https://registry.npmjs.org/jackspeak/-/jackspeak-3.4.3.tgz
 https://registry.npmjs.org/jackspeak/-/jackspeak-4.1.1.tgz
 https://registry.npmjs.org/jest-worker/-/jest-worker-27.5.1.tgz
-https://registry.npmjs.org/jose/-/jose-6.1.3.tgz
 https://registry.npmjs.org/jose/-/jose-6.2.2.tgz
 https://registry.npmjs.org/jotai/-/jotai-2.20.0.tgz
 https://registry.npmjs.org/js-base64/-/js-base64-3.7.7.tgz
@@ -1598,6 +1594,7 @@ https://registry.npmjs.org/json-schema-traverse/-/json-schema-traverse-1.0.0.tgz
 https://registry.npmjs.org/json-schema-typed/-/json-schema-typed-8.0.2.tgz
 https://registry.npmjs.org/json-stable-stringify-without-jsonify/-/json-stable-stringify-without-jsonify-1.0.1.tgz
 https://registry.npmjs.org/json-stringify-safe/-/json-stringify-safe-5.0.1.tgz
+https://registry.npmjs.org/json-with-bigint/-/json-with-bigint-3.5.12.tgz
 https://registry.npmjs.org/json5/-/json5-2.2.3.tgz
 https://registry.npmjs.org/jsonc-parser/-/jsonc-parser-2.3.0.tgz
 https://registry.npmjs.org/jsonc-parser/-/jsonc-parser-2.3.1.tgz
@@ -1617,8 +1614,6 @@ https://registry.npmjs.org/jwa/-/jwa-1.4.2.tgz
 https://registry.npmjs.org/jwa/-/jwa-2.0.1.tgz
 https://registry.npmjs.org/jws/-/jws-3.2.3.tgz
 https://registry.npmjs.org/jws/-/jws-4.0.1.tgz
-https://registry.npmjs.org/katex/-/katex-0.16.21.tgz
-https://registry.npmjs.org/katex/-/katex-0.16.22.tgz
 https://registry.npmjs.org/katex/-/katex-0.16.47.tgz
 https://registry.npmjs.org/katex/-/katex-0.18.10.tgz
 https://registry.npmjs.org/kerberos/-/kerberos-2.1.1.tgz
@@ -1652,15 +1647,15 @@ https://registry.npmjs.org/libsodium/-/libsodium-0.8.4.tgz
 https://registry.npmjs.org/lie/-/lie-3.3.0.tgz
 https://registry.npmjs.org/liftoff/-/liftoff-3.1.0.tgz
 https://registry.npmjs.org/lightningcss-linux-arm64-gnu/-/lightningcss-linux-arm64-gnu-1.31.1.tgz
-https://registry.npmjs.org/lightningcss-linux-arm64-gnu/-/lightningcss-linux-arm64-gnu-1.32.0.tgz
+https://registry.npmjs.org/lightningcss-linux-arm64-gnu/-/lightningcss-linux-arm64-gnu-1.33.0.tgz
 https://registry.npmjs.org/lightningcss-linux-arm64-musl/-/lightningcss-linux-arm64-musl-1.31.1.tgz
-https://registry.npmjs.org/lightningcss-linux-arm64-musl/-/lightningcss-linux-arm64-musl-1.32.0.tgz
+https://registry.npmjs.org/lightningcss-linux-arm64-musl/-/lightningcss-linux-arm64-musl-1.33.0.tgz
 https://registry.npmjs.org/lightningcss-linux-x64-gnu/-/lightningcss-linux-x64-gnu-1.31.1.tgz
-https://registry.npmjs.org/lightningcss-linux-x64-gnu/-/lightningcss-linux-x64-gnu-1.32.0.tgz
+https://registry.npmjs.org/lightningcss-linux-x64-gnu/-/lightningcss-linux-x64-gnu-1.33.0.tgz
 https://registry.npmjs.org/lightningcss-linux-x64-musl/-/lightningcss-linux-x64-musl-1.31.1.tgz
-https://registry.npmjs.org/lightningcss-linux-x64-musl/-/lightningcss-linux-x64-musl-1.32.0.tgz
+https://registry.npmjs.org/lightningcss-linux-x64-musl/-/lightningcss-linux-x64-musl-1.33.0.tgz
 https://registry.npmjs.org/lightningcss/-/lightningcss-1.31.1.tgz
-https://registry.npmjs.org/lightningcss/-/lightningcss-1.32.0.tgz
+https://registry.npmjs.org/lightningcss/-/lightningcss-1.33.0.tgz
 https://registry.npmjs.org/linkify-it/-/linkify-it-5.0.2.tgz
 https://registry.npmjs.org/load-json-file/-/load-json-file-1.1.0.tgz
 https://registry.npmjs.org/load-json-file/-/load-json-file-4.0.0.tgz
@@ -1706,7 +1701,6 @@ https://registry.npmjs.org/make-iterator/-/make-iterator-1.0.1.tgz
 https://registry.npmjs.org/map-cache/-/map-cache-0.2.2.tgz
 https://registry.npmjs.org/map-stream/-/map-stream-0.1.0.tgz
 https://registry.npmjs.org/map-visit/-/map-visit-1.0.0.tgz
-https://registry.npmjs.org/markdown-it/-/markdown-it-14.3.2.tgz
 https://registry.npmjs.org/markdown-it/-/markdown-it-14.3.3.tgz
 https://registry.npmjs.org/marked/-/marked-16.4.2.tgz
 https://registry.npmjs.org/marked/-/marked-18.1.3.tgz
@@ -1768,11 +1762,8 @@ https://registry.npmjs.org/mimic-function/-/mimic-function-5.0.1.tgz
 https://registry.npmjs.org/mimic-response/-/mimic-response-1.0.1.tgz
 https://registry.npmjs.org/mimic-response/-/mimic-response-3.1.0.tgz
 https://registry.npmjs.org/mimic-response/-/mimic-response-4.0.0.tgz
-https://registry.npmjs.org/minimatch/-/minimatch-10.2.4.tgz
 https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz
-https://registry.npmjs.org/minimatch/-/minimatch-11.0.8.tgz
 https://registry.npmjs.org/minimatch/-/minimatch-3.1.5.tgz
-https://registry.npmjs.org/minimatch/-/minimatch-5.1.8.tgz
 https://registry.npmjs.org/minimatch/-/minimatch-5.1.9.tgz
 https://registry.npmjs.org/minimatch/-/minimatch-9.0.9.tgz
 https://registry.npmjs.org/minimist/-/minimist-1.2.8.tgz
@@ -1804,6 +1795,7 @@ https://registry.npmjs.org/mute-stdout/-/mute-stdout-1.0.1.tgz
 https://registry.npmjs.org/mute-stream/-/mute-stream-0.0.8.tgz
 https://registry.npmjs.org/nan/-/nan-2.26.2.tgz
 https://registry.npmjs.org/nanoid/-/nanoid-3.3.18.tgz
+https://registry.npmjs.org/nanoid/-/nanoid-3.3.20.tgz
 https://registry.npmjs.org/nanomatch/-/nanomatch-1.2.13.tgz
 https://registry.npmjs.org/napi-build-utils/-/napi-build-utils-1.0.2.tgz
 https://registry.npmjs.org/native-is-elevated/-/native-is-elevated-0.9.0.tgz
@@ -1824,7 +1816,7 @@ https://registry.npmjs.org/node-domexception/-/node-domexception-1.0.0.tgz
 https://registry.npmjs.org/node-fetch/-/node-fetch-2.6.7.tgz
 https://registry.npmjs.org/node-fetch/-/node-fetch-2.6.8.tgz
 https://registry.npmjs.org/node-fetch/-/node-fetch-3.3.2.tgz
-https://registry.npmjs.org/node-forge/-/node-forge-1.4.0.tgz
+https://registry.npmjs.org/node-forge/-/node-forge-1.4.4.tgz
 https://registry.npmjs.org/node-gyp-build/-/node-gyp-build-4.8.1.tgz
 https://registry.npmjs.org/node-html-markdown/-/node-html-markdown-1.3.0.tgz
 https://registry.npmjs.org/node-html-parser/-/node-html-parser-6.1.13.tgz
@@ -1908,7 +1900,7 @@ https://registry.npmjs.org/path-data-parser/-/path-data-parser-0.1.0.tgz
 https://registry.npmjs.org/path-dirname/-/path-dirname-1.0.2.tgz
 https://registry.npmjs.org/path-exists/-/path-exists-2.1.0.tgz
 https://registry.npmjs.org/path-exists/-/path-exists-4.0.0.tgz
-https://registry.npmjs.org/path-expression-matcher/-/path-expression-matcher-1.5.0.tgz
+https://registry.npmjs.org/path-expression-matcher/-/path-expression-matcher-1.6.2.tgz
 https://registry.npmjs.org/path-is-absolute/-/path-is-absolute-1.0.1.tgz
 https://registry.npmjs.org/path-key/-/path-key-2.0.1.tgz
 https://registry.npmjs.org/path-key/-/path-key-3.1.1.tgz
@@ -1917,7 +1909,6 @@ https://registry.npmjs.org/path-root-regex/-/path-root-regex-0.1.2.tgz
 https://registry.npmjs.org/path-root/-/path-root-0.1.1.tgz
 https://registry.npmjs.org/path-scurry/-/path-scurry-1.11.1.tgz
 https://registry.npmjs.org/path-scurry/-/path-scurry-2.0.0.tgz
-https://registry.npmjs.org/path-scurry/-/path-scurry-3.0.0.tgz
 https://registry.npmjs.org/path-to-regexp/-/path-to-regexp-1.9.0.tgz
 https://registry.npmjs.org/path-to-regexp/-/path-to-regexp-8.4.2.tgz
 https://registry.npmjs.org/path-type/-/path-type-1.1.0.tgz
@@ -1934,6 +1925,7 @@ https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz
 https://registry.npmjs.org/picomatch/-/picomatch-2.3.2.tgz
 https://registry.npmjs.org/picomatch/-/picomatch-4.0.4.tgz
 https://registry.npmjs.org/picomatch/-/picomatch-4.0.5.tgz
+https://registry.npmjs.org/picomatch/-/picomatch-4.0.7.tgz
 https://registry.npmjs.org/pidtree/-/pidtree-0.3.1.tgz
 https://registry.npmjs.org/pidtree/-/pidtree-0.6.0.tgz
 https://registry.npmjs.org/pify/-/pify-2.3.0.tgz
@@ -1966,6 +1958,7 @@ https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1
 https://registry.npmjs.org/postcss-value-parser/-/postcss-value-parser-4.2.0.tgz
 https://registry.npmjs.org/postcss/-/postcss-7.0.39.tgz
 https://registry.npmjs.org/postcss/-/postcss-8.5.26.tgz
+https://registry.npmjs.org/postcss/-/postcss-8.5.34.tgz
 https://registry.npmjs.org/powershell-utils/-/powershell-utils-0.2.1.tgz
 https://registry.npmjs.org/prebuild-install/-/prebuild-install-7.1.2.tgz
 https://registry.npmjs.org/prettier/-/prettier-3.6.2.tgz
@@ -1980,7 +1973,7 @@ https://registry.npmjs.org/prop-types/-/prop-types-15.8.1.tgz
 https://registry.npmjs.org/proper-lockfile/-/proper-lockfile-4.1.2.tgz
 https://registry.npmjs.org/proto-list/-/proto-list-1.2.4.tgz
 https://registry.npmjs.org/protobufjs/-/protobufjs-7.6.5.tgz
-https://registry.npmjs.org/proxy-addr/-/proxy-addr-2.0.7.tgz
+https://registry.npmjs.org/proxy-addr/-/proxy-addr-2.0.8.tgz
 https://registry.npmjs.org/proxy-agent-negotiate/-/proxy-agent-negotiate-1.1.0.tgz
 https://registry.npmjs.org/proxy-from-env/-/proxy-from-env-1.1.0.tgz
 https://registry.npmjs.org/proxy-from-env/-/proxy-from-env-2.1.0.tgz
@@ -1993,7 +1986,7 @@ https://registry.npmjs.org/pump/-/pump-3.0.4.tgz
 https://registry.npmjs.org/pumpify/-/pumpify-1.5.1.tgz
 https://registry.npmjs.org/punycode.js/-/punycode.js-2.3.1.tgz
 https://registry.npmjs.org/punycode/-/punycode-2.3.1.tgz
-https://registry.npmjs.org/qs/-/qs-6.16.0.tgz
+https://registry.npmjs.org/qs/-/qs-6.17.1.tgz
 https://registry.npmjs.org/queue/-/queue-3.1.0.tgz
 https://registry.npmjs.org/queue/-/queue-4.5.1.tgz
 https://registry.npmjs.org/queue/-/queue-6.0.2.tgz
@@ -2073,7 +2066,7 @@ https://registry.npmjs.org/roarr/-/roarr-2.15.4.tgz
 https://registry.npmjs.org/robust-predicates/-/robust-predicates-3.0.3.tgz
 https://registry.npmjs.org/rolldown-vite/-/rolldown-vite-7.3.1.tgz
 https://registry.npmjs.org/rolldown/-/rolldown-1.0.0-beta.53.tgz
-https://registry.npmjs.org/rolldown/-/rolldown-1.0.3.tgz
+https://registry.npmjs.org/rolldown/-/rolldown-1.3.4.tgz
 https://registry.npmjs.org/rollup/-/rollup-4.59.0.tgz
 https://registry.npmjs.org/rollup/-/rollup-4.68.2.tgz
 https://registry.npmjs.org/roughjs/-/roughjs-4.6.6.tgz
@@ -2115,7 +2108,6 @@ https://registry.npmjs.org/semver/-/semver-7.8.5.tgz
 https://registry.npmjs.org/semver/-/semver-7.8.6.tgz
 https://registry.npmjs.org/send/-/send-1.2.1.tgz
 https://registry.npmjs.org/serialize-error/-/serialize-error-7.0.1.tgz
-https://registry.npmjs.org/serialize-javascript/-/serialize-javascript-7.0.5.tgz
 https://registry.npmjs.org/serialize-javascript/-/serialize-javascript-7.1.4.tgz
 https://registry.npmjs.org/serve-static/-/serve-static-2.2.1.tgz
 https://registry.npmjs.org/set-blocking/-/set-blocking-2.0.0.tgz
@@ -2131,7 +2123,6 @@ https://registry.npmjs.org/shebang-command/-/shebang-command-1.2.0.tgz
 https://registry.npmjs.org/shebang-command/-/shebang-command-2.0.0.tgz
 https://registry.npmjs.org/shebang-regex/-/shebang-regex-1.0.0.tgz
 https://registry.npmjs.org/shebang-regex/-/shebang-regex-3.0.0.tgz
-https://registry.npmjs.org/shell-quote/-/shell-quote-1.10.0.tgz
 https://registry.npmjs.org/shell-quote/-/shell-quote-1.12.0.tgz
 https://registry.npmjs.org/shiki/-/shiki-1.15.2.tgz
 https://registry.npmjs.org/shimmer/-/shimmer-1.2.1.tgz
@@ -2158,6 +2149,7 @@ https://registry.npmjs.org/socks-proxy-agent/-/socks-proxy-agent-8.0.4.tgz
 https://registry.npmjs.org/socks-proxy-agent/-/socks-proxy-agent-8.0.5.tgz
 https://registry.npmjs.org/socks/-/socks-2.8.8.tgz
 https://registry.npmjs.org/source-map-js/-/source-map-js-1.2.2.tgz
+https://registry.npmjs.org/source-map-js/-/source-map-js-1.3.0.tgz
 https://registry.npmjs.org/source-map-resolve/-/source-map-resolve-0.5.3.tgz
 https://registry.npmjs.org/source-map-resolve/-/source-map-resolve-0.6.0.tgz
 https://registry.npmjs.org/source-map-support/-/source-map-support-0.5.21.tgz
@@ -2218,8 +2210,7 @@ https://registry.npmjs.org/strip-bom/-/strip-bom-2.0.0.tgz
 https://registry.npmjs.org/strip-bom/-/strip-bom-3.0.0.tgz
 https://registry.npmjs.org/strip-json-comments/-/strip-json-comments-2.0.1.tgz
 https://registry.npmjs.org/strip-json-comments/-/strip-json-comments-3.1.1.tgz
-https://registry.npmjs.org/strnum/-/strnum-2.2.3.tgz
-https://registry.npmjs.org/strnum/-/strnum-2.3.0.tgz
+https://registry.npmjs.org/strnum/-/strnum-2.5.1.tgz
 https://registry.npmjs.org/strtok3/-/strtok3-10.3.4.tgz
 https://registry.npmjs.org/structured-source/-/structured-source-4.0.0.tgz
 https://registry.npmjs.org/style-loader/-/style-loader-3.3.4.tgz
@@ -2245,15 +2236,14 @@ https://registry.npmjs.org/tar-fs/-/tar-fs-2.1.4.tgz
 https://registry.npmjs.org/tar-fs/-/tar-fs-3.1.3.tgz
 https://registry.npmjs.org/tar-stream/-/tar-stream-2.2.0.tgz
 https://registry.npmjs.org/tar-stream/-/tar-stream-3.2.0.tgz
-https://registry.npmjs.org/tar/-/tar-7.5.21.tgz
-https://registry.npmjs.org/tar/-/tar-7.5.22.tgz
+https://registry.npmjs.org/tar/-/tar-7.5.24.tgz
 https://registry.npmjs.org/tas-client/-/tas-client-0.2.33.tgz
 https://registry.npmjs.org/tas-client/-/tas-client-0.4.6.tgz
 https://registry.npmjs.org/teex/-/teex-1.0.1.tgz
 https://registry.npmjs.org/temp/-/temp-0.8.4.tgz
 https://registry.npmjs.org/ternary-stream/-/ternary-stream-3.0.0.tgz
 https://registry.npmjs.org/terser-webpack-plugin/-/terser-webpack-plugin-5.4.0.tgz
-https://registry.npmjs.org/terser/-/terser-5.46.0.tgz
+https://registry.npmjs.org/terser/-/terser-5.51.4.tgz
 https://registry.npmjs.org/test-exclude/-/test-exclude-6.0.0.tgz
 https://registry.npmjs.org/test-exclude/-/test-exclude-7.0.2.tgz
 https://registry.npmjs.org/text-decoder/-/text-decoder-1.1.0.tgz
@@ -2335,7 +2325,7 @@ https://registry.npmjs.org/undertaker/-/undertaker-1.3.0.tgz
 https://registry.npmjs.org/undici-types/-/undici-types-5.26.5.tgz
 https://registry.npmjs.org/undici-types/-/undici-types-7.16.0.tgz
 https://registry.npmjs.org/undici-types/-/undici-types-7.18.2.tgz
-https://registry.npmjs.org/undici/-/undici-7.29.1.tgz
+https://registry.npmjs.org/undici/-/undici-7.30.5.tgz
 https://registry.npmjs.org/union-value/-/union-value-1.0.1.tgz
 https://registry.npmjs.org/unique-stream/-/unique-stream-2.3.1.tgz
 https://registry.npmjs.org/universal-user-agent/-/universal-user-agent-6.0.0.tgz
@@ -2357,8 +2347,8 @@ https://registry.npmjs.org/use/-/use-3.1.1.tgz
 https://registry.npmjs.org/utf-8-validate/-/utf-8-validate-5.0.10.tgz
 https://registry.npmjs.org/util-deprecate/-/util-deprecate-1.0.2.tgz
 https://registry.npmjs.org/util/-/util-0.12.5.tgz
-https://registry.npmjs.org/uuid/-/uuid-11.1.1.tgz
 https://registry.npmjs.org/uuid/-/uuid-14.0.0.tgz
+https://registry.npmjs.org/uuid/-/uuid-14.0.3.tgz
 https://registry.npmjs.org/uuid/-/uuid-3.4.0.tgz
 https://registry.npmjs.org/uuid/-/uuid-8.3.2.tgz
 https://registry.npmjs.org/v8-to-istanbul/-/v8-to-istanbul-9.3.0.tgz
@@ -2379,7 +2369,7 @@ https://registry.npmjs.org/vinyl/-/vinyl-2.2.1.tgz
 https://registry.npmjs.org/vinyl/-/vinyl-3.0.1.tgz
 https://registry.npmjs.org/vite-plugin-istanbul/-/vite-plugin-istanbul-7.2.1.tgz
 https://registry.npmjs.org/vite-plugin-wasm/-/vite-plugin-wasm-3.6.0.tgz
-https://registry.npmjs.org/vite/-/vite-8.0.16.tgz
+https://registry.npmjs.org/vite/-/vite-8.4.0.tgz
 https://registry.npmjs.org/vitest/-/vitest-4.1.11.tgz
 https://registry.npmjs.org/vscode-css-languageservice/-/vscode-css-languageservice-7.0.0-next.4.tgz
 https://registry.npmjs.org/vscode-grammar-updater/-/vscode-grammar-updater-1.1.0.tgz
@@ -2452,14 +2442,12 @@ https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-6.2.0.tgz
 https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-7.0.0.tgz
 https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-8.1.0.tgz
 https://registry.npmjs.org/wrappy/-/wrappy-1.0.2.tgz
-https://registry.npmjs.org/ws/-/ws-7.5.11.tgz
-https://registry.npmjs.org/ws/-/ws-8.21.0.tgz
-https://registry.npmjs.org/ws/-/ws-8.21.3.tgz
-https://registry.npmjs.org/ws/-/ws-8.22.0.tgz
+https://registry.npmjs.org/ws/-/ws-7.5.14.tgz
+https://registry.npmjs.org/ws/-/ws-8.23.1.tgz
 https://registry.npmjs.org/wsl-utils/-/wsl-utils-0.1.0.tgz
 https://registry.npmjs.org/wsl-utils/-/wsl-utils-1.0.1.tgz
 https://registry.npmjs.org/xml-name-validator/-/xml-name-validator-5.0.0.tgz
-https://registry.npmjs.org/xml-naming/-/xml-naming-0.1.0.tgz
+https://registry.npmjs.org/xml-naming/-/xml-naming-0.3.1.tgz
 https://registry.npmjs.org/xml/-/xml-1.0.1.tgz
 https://registry.npmjs.org/xml2js/-/xml2js-0.5.0.tgz
 https://registry.npmjs.org/xmlbuilder/-/xmlbuilder-11.0.1.tgz
@@ -2491,7 +2479,6 @@ https://registry.npmjs.org/yauzl/-/yauzl-3.3.1.tgz
 https://registry.npmjs.org/yazl/-/yazl-2.4.3.tgz
 https://registry.npmjs.org/yazl/-/yazl-2.5.1.tgz
 https://registry.npmjs.org/yocto-queue/-/yocto-queue-0.1.0.tgz
-https://registry.npmjs.org/zod-to-json-schema/-/zod-to-json-schema-3.25.1.tgz
 https://registry.npmjs.org/zod-to-json-schema/-/zod-to-json-schema-3.25.2.tgz
 https://registry.npmjs.org/zod/-/zod-3.25.76.tgz
 https://registry.npmjs.org/zod/-/zod-4.4.3.tgz

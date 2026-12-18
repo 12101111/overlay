@@ -1,4 +1,4 @@
-From f9a34accd36d18710ff24e7d2ef7963a3f18d09c Mon Sep 17 00:00:00 2001
+From 96d0d145d365993165b5f174f6753f572e8b1596 Mon Sep 17 00:00:00 2001
 From: 12101111 <w12101111@gmail.com>
 Date: Sun, 15 Nov 2026 16:05:09 +0800
 Subject: [PATCH 13/14] retry tsgo to workaround crash

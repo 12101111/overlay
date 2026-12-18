@@ -1,4 +1,4 @@
-From 95341144771ecb23b0c2c635b53a39ae8b073ae6 Mon Sep 17 00:00:00 2001
+From 31723c16588eb5c8d91ed68722c57f1eb53b5257 Mon Sep 17 00:00:00 2001
 From: 12101111 <w12101111@gmail.com>
 Date: Thu, 16 Dec 2021 13:55:01 +0800
 Subject: [PATCH 08/14] Fix cli path
@@ -8,10 +8,10 @@ Subject: [PATCH 08/14] Fix cli path
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/vs/platform/native/electron-main/nativeHostMainService.ts b/src/vs/platform/native/electron-main/nativeHostMainService.ts
-index 191c073bc10..00454db92fa 100644
+index 35d17d56665..df384007472 100644
 --- a/src/vs/platform/native/electron-main/nativeHostMainService.ts
 +++ b/src/vs/platform/native/electron-main/nativeHostMainService.ts
-@@ -1117,7 +1117,7 @@ export class NativeHostMainService extends Disposable implements INativeHostMain
+@@ -1118,7 +1118,7 @@ export class NativeHostMainService extends Disposable implements INativeHostMain
  		// Linux
  		if (isLinux) {
  			if (this.environmentMainService.isBuilt) {
