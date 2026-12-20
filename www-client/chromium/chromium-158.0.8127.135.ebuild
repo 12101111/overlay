@@ -25,21 +25,23 @@ EAPI=8
 
 # DEPS: gn_version
 # using `git rev-list --count` convert git commit to version
-GN_MIN_VER=0.2568
+GN_MIN_VER=0.2603
 # chromium-tools/get-chromium-toolchain-strings.py (or just use Chromicler)
 # DEPS: src/third_party/test_fonts/test_fonts
 TEST_FONT="9c07d19d9c5ee1ff94f717e6fb17e0c8c354e6f9"
 # DEPS: src/third_party/llvm-build/Release+Asserts
 # tools/clang/scripts/update.py
-BUNDLED_CLANG_VER="llvmorg-24-init-7747-g62397f8b-53"
+BUNDLED_CLANG_VER="llvmorg-24-init-14453-ge063be79-1"
 # DEPS: src/third_party/rust-toolchain
 # tools/rust/update_rust.py:RUST_REVISION-RUST_SUB_REVISION
-# current: rustc version 1.99.0-nightly (4eccbe999 2099-01-01) (0913b18e489ac1011b580e31fa5559654be12bfc-2-llvmorg-24-init-3796-g20e97c4b chromium)
-BUNDLED_RUST_VER="1edd55dcfcd573872c727fa3e086369a71661ee0-2"
+# current: rustc version 1.101.0-nightly (4d020d894 2099-01-01) (8a9dd7abdf013ec10cfeaaa3685feba18ef1c90c-1-llvmorg-24-init-14453-ge063be79 chromium)
+BUNDLED_RUST_VER="8a9dd7abdf013ec10cfeaaa3685feba18ef1c90c-1"
 RUST_SHORT_HASH=${BUNDLED_RUST_VER:0:10}-${BUNDLED_RUST_VER##*-}
+# tools/rust/update_rust.py
+CRUBIT_REVISION="d757594f6f7ac27c0cf9c8ea63d9136f8e1f77ae"
 # third_party/node/update_node_binaries:NODE_VERSION
 NODE_VER="24.12.0"
-GO_MIN_VER="1.25.0"
+GO_MIN_VER="1.26.6"
 # third_party/devtools-frontend/src/package.json
 ESBUILD_VER="0.28.2"
 VIRTUALX_REQUIRED="pgo"
@@ -54,7 +56,7 @@ PYTHON_REQ_USE="xml(+)"
 RUST_MIN_VER=1.99.0
 RUST_NEEDS_LLVM="yes please"
 RUST_OPTIONAL="yes" # Not actually optional, but we don't need system Rust (or LLVM) with USE=bundled-toolchain
-RUST_REQ_USE="rustfmt" # Upstream run rustfmt on bindgen output, so we need it to be available.
+RUST_REQ_USE="rustfmt,rustc-dev" # rustfmt for bindgen output, rustc-dev for the crubit tool.
 
 inherit check-reqs chromium-2 desktop flag-o-matic llvm-r2 multiprocessing ninja-utils pax-utils
 inherit python-any-r1 readme.gentoo-r1 rust systemd toolchain-funcs virtualx xdg-utils
@@ -62,9 +64,10 @@ inherit rust-toolchain
 
 DESCRIPTION="Open-source version of Google Chrome web browser"
 HOMEPAGE="https://www.chromium.org/"
+# Gitlab failed to open
 PPC64_HASH="1b0d3a694105409689dc4281839df94d48dbf247"
 PATCH_V="152"
-COPIUM_COMMIT="6b46858b4df7b2e0e59fd00b03482bdd7b7aa5e8"
+COPIUM_COMMIT="628abf323fae21cd2cb4c446e8f077ff304db705"
 # no update for now
 PATCHSET_LOONG_PV="134.0.6998.39"
 PATCHSET_LOONG="chromium-${PATCHSET_LOONG_PV}-1"
@@ -428,6 +431,7 @@ src_unpack() {
 	# These should only be required when we're not using the official toolchain
 	if use !bundled-toolchain; then
 		unpack chromium-patches-copium-${COPIUM_COMMIT:0:10}.tar.gz
+		unpack crubit-${CRUBIT_REVISION}.tar.gz
 	fi
 
 	use pgo && unpack chromium-profiler-0.2.tar
@@ -532,21 +536,22 @@ src_prepare() {
 	# We'll fill this in as we go. Patches go in chromium-patches.
 	local PATCHES=(
 		"${FILESDIR}/rust_1.89-qr-code.patch"
-		"${FILESDIR}/disable-tos-dialog.patch" # ungoogled-chromium
-		"${FILESDIR}/chromium-149-use-of-undeclared-identifier-ERROR.patch" # archlinux
-		"${FILESDIR}/chromium-156-revert-crubit.patch" # ungoogled-chromium
 		"${FILESDIR}/chromium-156-revert-private-verification-tokens.patch" # ungoogled-chromium
 		"${FILESDIR}/chromium-156-devtools-system-tsc.patch" # ungoogled-chromium
 		"${FILESDIR}/chromium-156-metagen-clang-resource-dir.patch"
 	)
 
 	rm "${WORKDIR}/chromium-patches-${PATCH_V}/common/cr152-revert-to-rollup-wasm.patch" || die
+	rm "${WORKDIR}/chromium-patches-${PATCH_V}/toolchain/cr149-bindgen-libclang-paths.patch" || die
+	# Upstream now uses rustc_exe_path, which supersedes cr149-fix-rust.patch.
+	rm "${WORKDIR}/chromium-patches-${PATCH_V}/toolchain/cr149-fix-rust.patch" || die
 	rm "${WORKDIR}/chromium-patches-${PATCH_V}/toolchain/cr152-fix-rust-2-oxidize-harder.patch" || die
 	rm "${WORKDIR}/chromium-patches-${PATCH_V}/toolchain/cr152-compiler.patch" || die
 	PATCHES+=(
 		"${WORKDIR}/chromium-patches-${PATCH_V}/common/"
 		"${FILESDIR}/chromium-156-fix-rust-2-oxidize-harder.patch"
 		"${FILESDIR}/cr156-compiler.patch"
+		"${FILESDIR}/chromium-158-bindgen-libclang-paths.patch"
 	)
 
 	# So many fontconfig magic numbers to cover
@@ -595,7 +600,6 @@ src_prepare() {
 
 		# Copium patches go here.
 		PATCHES+=(
-			"${WORKDIR}/copium/cr143-libsync-__BEGIN_DECLS.patch"
 			"${WORKDIR}/copium/cr145-iwyu-dev_t.patch"
 			"${WORKDIR}/copium/cr152-unbundle-minizip-undo-unicode.patch"
 			"${WORKDIR}/copium/cr153-typescript-break-definitions.patch"
@@ -675,7 +679,8 @@ src_prepare() {
 		else
 			suffix="-${RUST_SLOT}"
 		fi
-		sed -i "s|/bin/rustfmt|/bin/rustfmt${suffix}|g" build/rust/rust_bindgen_generator.gni ||
+		sed -i -E "s|(/bin/rustfmt)(-[0-9.]+)?|\1${suffix}|g" \
+			build/rust/rust_bindgen_generator.gni ||
 			die "Failed to update rustfmt path"
 
 	fi
@@ -893,7 +898,6 @@ src_prepare() {
 		third_party/ipcz
 		third_party/jinja2
 		third_party/jsoncpp
-		third_party/khronos
 		third_party/lens_server_proto
 		third_party/leveldatabase
 		third_party/libaddressinput
@@ -908,7 +912,6 @@ src_prepare() {
 		third_party/libpfm4
 		third_party/libphonenumber
 		third_party/libpng
-		third_party/libsecret
 		third_party/libsrtp
 		third_party/libsync
 		third_party/libtess2/libtess2
@@ -941,8 +944,7 @@ src_prepare() {
 		third_party/nearby
 		third_party/neon_2_sse
 		third_party/node
-		third_party/oak/chromium/proto
-		third_party/oak/chromium/proto/attestation
+		third_party/oak
 		third_party/omnibox_proto
 		third_party/one_euro_filter
 		third_party/openscreen
@@ -987,6 +989,7 @@ src_prepare() {
 		third_party/selenium-atoms
 		third_party/sentencepiece
 		third_party/sentencepiece/src/third_party/darts_clone
+		third_party/sframe
 		third_party/shell-encryption
 		third_party/simdutf
 		third_party/simplejson
@@ -1270,6 +1273,7 @@ chromium_configure() {
 			"v8_metagen_clang_resource_dir=\"${EPREFIX}/usr/lib/clang/${LLVM_SLOT}\""
 			"clang_base_path=\"${EPREFIX}/usr/lib/clang/${LLVM_SLOT}/\""
 			"rust_bindgen_root=\"${EPREFIX}/usr/\""
+			"rust_crubit_root=\"//third_party/rust-toolchain\""
 			"rust_sysroot_absolute=\"$(get_rust_prefix)\""
 			"rustc_version=\"${RUST_SLOT}\""
 		)
@@ -1394,8 +1398,8 @@ chromium_configure() {
 		"use_thin_lto=${use_lto}"
 		# use system go
 		"tint_use_system_go=true"
-		# M154 defaults to the tsgo compiler, keep using the JS tsc instead.
-		"use_typescript_go=false"
+		# Backtrace libraries removed from the stdlib in M158.
+		"added_rust_stdlib_libs=[\"addr2line\", \"adler2\", \"gimli\", \"miniz_oxide\"]"
 	)
 
 	if use bindist ; then

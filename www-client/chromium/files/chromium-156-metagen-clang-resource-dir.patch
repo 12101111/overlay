@@ -1,6 +1,6 @@
 --- a/v8/BUILD.gn
 +++ b/v8/BUILD.gn
-@@ -54,6 +54,7 @@ declare_args() {
+@@ -55,6 +55,7 @@
    #                                     dir that contains the clang/ package).
    v8_metagen_libclang_so = ""
    v8_metagen_libclang_bindings_dir = ""
@@ -8,7 +8,7 @@
  
    # Dynamically set an additional dependency from v8/custom_deps.
    v8_custom_deps = ""
-@@ -2489,7 +2490,11 @@ if (v8_use_metagen_instance_types) {
+@@ -2536,7 +2537,11 @@
  
    # The clang toolchain's resource dir contains builting headers
    # include/{stddef.h,stdarg.h,...}.
@@ -18,6 +18,6 @@
 +  } else {
 +    _metagen_clang_resource_dir = v8_metagen_clang_resource_dir
 +  }
+ 
+   # The headers are parsed with v8_base_without_compiler's flags.
    _metagen_flags_target = ":v8_base_without_compiler"
-   _metagen_flags_target_ninja =
-       get_label_info(_metagen_flags_target, "target_out_dir") +
