@@ -1,8 +1,21 @@
-diff --git a/libs/vtextedit/src/markdowneditor/vmarkdowneditor.cpp b/libs/vtextedit/src/markdowneditor/vmarkdowneditor.cpp
-index e867193..dd4595e 100644
---- a/libs/vtextedit/src/markdowneditor/vmarkdowneditor.cpp
-+++ b/libs/vtextedit/src/markdowneditor/vmarkdowneditor.cpp
-@@ -2849,7 +2849,7 @@ void VMarkdownEditor::applyConcealRanges(const md::ConcealRanges &p_ranges) {
+diff --git a/libs/vtextedit/src/markdowneditor/concealcontroller.cpp b/libs/vtextedit/src/markdowneditor/concealcontroller.cpp
+index 6d8ca39..8f687bd 100644
+--- a/libs/vtextedit/src/markdowneditor/concealcontroller.cpp
++++ b/libs/vtextedit/src/markdowneditor/concealcontroller.cpp
+@@ -459,7 +459,7 @@ void ConcealController::applyRanges(VTextEditor *p_editor, TextDocumentLayout *p
+           valid = false;
+           break;
+         }
+-        snapshot.m_runs.append({span.m_startPos, span.m_endPos, {}});
++        snapshot.m_runs.append(TextDocumentLayout::ConcealRun{span.m_startPos, span.m_endPos, {}});
+       }
+       if (!valid) {
+         snapshot.m_runs.resize(group.m_firstRun);
+diff --git a/libs/vtextedit/src/markdowneditor/textdocumentlayout.cpp b/libs/vtextedit/src/markdowneditor/textdocumentlayout.cpp
+index 5239ed8..ce71c01 100644
+--- a/libs/vtextedit/src/markdowneditor/textdocumentlayout.cpp
++++ b/libs/vtextedit/src/markdowneditor/textdocumentlayout.cpp
+@@ -626,7 +626,7 @@ TextDocumentLayout::buildConcealSnapshot(QTextDocument *p_doc, const md::Conceal
            valid = false;
            break;
          }

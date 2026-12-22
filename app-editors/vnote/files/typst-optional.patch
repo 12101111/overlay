@@ -1,5 +1,5 @@
 diff --git a/libs/CMakeLists.txt b/libs/CMakeLists.txt
-index 66f5c97..ae28324 100644
+index ae38b87d..71f75f09 100644
 --- a/libs/CMakeLists.txt
 +++ b/libs/CMakeLists.txt
 @@ -24,7 +24,9 @@ add_subdirectory(QHotkey)
@@ -14,10 +14,10 @@ index 66f5c97..ae28324 100644
  set(VTEXTEDIT_BUILD_TESTS ${VNOTE_BUILD_TESTS} CACHE BOOL "Build vtextedit tests with VNote tests" FORCE)
  # VNote uses the embedded catalog only, independent of user/system KDE data folders.
 diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
-index 9d974d9..fed3831 100644
+index 70927000..126f7b4c 100644
 --- a/src/CMakeLists.txt
 +++ b/src/CMakeLists.txt
-@@ -72,24 +72,28 @@ add_dependencies(vnote VX_EXTRA_RESOURCE)
+@@ -90,24 +90,28 @@ add_dependencies(vnote VX_EXTRA_RESOURCE)
  
  # Always refresh runtime dependencies, including builds that do not relink vnote.
  add_custom_target(vnote_typst_runtime)
@@ -65,10 +65,10 @@ index 9d974d9..fed3831 100644
      set_property(TARGET vnote APPEND PROPERTY INSTALL_RPATH "@executable_path/../Frameworks")
  elseif(UNIX)
 diff --git a/src/Packaging.cmake b/src/Packaging.cmake
-index 11f7f97..aa8e3b6 100644
+index e2bfbc6b..5189a7d0 100644
 --- a/src/Packaging.cmake
 +++ b/src/Packaging.cmake
-@@ -304,7 +304,8 @@ endif()
+@@ -310,7 +310,8 @@ endif()
      endif()
  else()
      install(DIRECTORY "${VX_TYPST_NOTICES_DIR}/"
@@ -79,18 +79,18 @@ index 11f7f97..aa8e3b6 100644
      if(LINUXDEPLOY_EXECUTABLE)
          message(STATUS "Package generation - Linux - AppImage")
 diff --git a/src/controllers/CMakeLists.txt b/src/controllers/CMakeLists.txt
-index 1079f33..1329f2f 100644
+index d68f0b43..2ae3f1be 100644
 --- a/src/controllers/CMakeLists.txt
 +++ b/src/controllers/CMakeLists.txt
-@@ -24,7 +24,6 @@ target_sources(vnote PRIVATE
+@@ -28,7 +28,6 @@ target_sources(vnote PRIVATE
      richtextviewwindowcontroller.cpp richtextviewwindowcontroller.h
      todoviewwindowcontroller.cpp todoviewwindowcontroller.h
      todostickercontroller.cpp todostickercontroller.h
 -    typstviewwindowcontroller.cpp typstviewwindowcontroller.h
      commentcontroller.cpp commentcontroller.h
+     markdowncommentanchortracker.cpp markdowncommentanchortracker.h
      pdfviewwindowcontroller.cpp pdfviewwindowcontroller.h
-     mindmapviewwindowcontroller.cpp mindmapviewwindowcontroller.h
-@@ -59,3 +58,8 @@ target_include_directories(vnote PRIVATE
+@@ -64,3 +63,8 @@ target_include_directories(vnote PRIVATE
      ${CMAKE_CURRENT_SOURCE_DIR}
  )
  
@@ -99,8 +99,66 @@ index 1079f33..1329f2f 100644
 +        typstviewwindowcontroller.cpp typstviewwindowcontroller.h
 +    )
 +endif()
+diff --git a/src/controllers/locationinputsearchcontroller.cpp b/src/controllers/locationinputsearchcontroller.cpp
+index 2c6b580f..933260be 100644
+--- a/src/controllers/locationinputsearchcontroller.cpp
++++ b/src/controllers/locationinputsearchcontroller.cpp
+@@ -15,8 +15,10 @@
+ 
+ #include <memory>
+ 
++#ifdef VTEXTEDIT_ENABLE_TYPST
+ #include <vtextedit/typstcompiler.h>
+ #include <vtextedit/typstruntime.h>
++#endif
+ 
+ #include <core/error.h>
+ #include <core/hookevents.h>
+@@ -220,7 +222,9 @@ LocationInputSearchController::LocationInputSearchController(QObject *p_parent)
+ 
+ LocationInputSearchController::~LocationInputSearchController() {
+   cancelPendingSearch();
++#ifdef VTEXTEDIT_ENABLE_TYPST
+   m_typstCompiler.reset();
++#endif
+   disconnect(m_searchFinishedConn);
+   disconnect(m_searchFailedConn);
+   disconnect(m_searchCancelledConn);
+@@ -1936,6 +1940,7 @@ void LocationInputSearchController::startHeadingJob(HeadingJob p_job) {
+   const QString cacheKey = p_job.source.cacheKey;
+ 
+   if (p_job.source.format == FileOutlineExtractor::Format::Typst) {
++#ifdef VTEXTEDIT_ENABLE_TYPST
+     auto *runtime = m_services ? m_services->get<vte::TypstRuntime>() : nullptr;
+     if (!runtime || !runtime->isAvailable()) {
+       onHeadingJobFinished(requestId, cacheKey, {}, {}, tr("Typst runtime is unavailable"));
+@@ -2021,6 +2026,10 @@ void LocationInputSearchController::startHeadingJob(HeadingJob p_job) {
+                            tr("Failed to start Typst outline compile"));
+     }
+     return;
++#else
++    onHeadingJobFinished(requestId, cacheKey, {}, {}, tr("Typst runtime is unavailable"));
++    return;
++#endif
+   }
+ 
+   // Markdown / MindMap: immutable worker inputs + self-cleaning QFutureWatcher.
+diff --git a/src/controllers/locationinputsearchcontroller.h b/src/controllers/locationinputsearchcontroller.h
+index 7981bddd..3f843430 100644
+--- a/src/controllers/locationinputsearchcontroller.h
++++ b/src/controllers/locationinputsearchcontroller.h
+@@ -290,7 +290,9 @@ private:
+   QString m_activeHeadingTargetNotebookId;
+   bool m_activeHeadingIsCurrentBuffer = false;
+   std::unique_ptr<HeadingJob> m_pendingHeadingJob;
++#ifdef VTEXTEDIT_ENABLE_TYPST
+   std::unique_ptr<vte::TypstCompiler> m_typstCompiler;
++#endif
+   QHash<QString, CachedOutline> m_outlineCache;
+   QStringList m_outlineCacheOrder;
+   SyncOutlineWorkerFn m_syncOutlineWorker;
 diff --git a/src/export/CMakeLists.txt b/src/export/CMakeLists.txt
-index 2cc32e1..3ad07d8 100644
+index 0cffbaff..b613df7f 100644
 --- a/src/export/CMakeLists.txt
 +++ b/src/export/CMakeLists.txt
 @@ -7,10 +7,15 @@ target_sources(vnote PRIVATE
@@ -121,7 +179,7 @@ index 2cc32e1..3ad07d8 100644
 +    )
 +endif()
 diff --git a/src/export/exportbuiltinrenderers.cpp b/src/export/exportbuiltinrenderers.cpp
-index 8d04dcb..8b7146c 100644
+index c5975a63..95faaa00 100644
 --- a/src/export/exportbuiltinrenderers.cpp
 +++ b/src/export/exportbuiltinrenderers.cpp
 @@ -2,7 +2,9 @@
@@ -134,7 +192,7 @@ index 8d04dcb..8b7146c 100644
  #include "webviewexporter.h"
  
  using namespace vnotex;
-@@ -33,6 +35,7 @@ void vnotex::registerBuiltinExportRenderers(ExportRendererFactory &p_factory) {
+@@ -47,6 +49,7 @@ void vnotex::registerBuiltinExportRenderers(ExportRendererFactory &p_factory) {
         ExportOptionGroup::PdfLayout | ExportOptionGroup::Wkhtmltopdf},
        {ExportFormat::Custom, {}, {}},
    }};
@@ -142,19 +200,19 @@ index 8d04dcb..8b7146c 100644
    const ExportCapabilities typstCapabilities{{
        {ExportFormat::Typst, QStringLiteral("typst"), {}},
        {ExportFormat::HTML, QStringLiteral("html"), {}},
-@@ -43,6 +46,7 @@ void vnotex::registerBuiltinExportRenderers(ExportRendererFactory &p_factory) {
+@@ -57,6 +60,7 @@ void vnotex::registerBuiltinExportRenderers(ExportRendererFactory &p_factory) {
                               [](ServiceLocator &p_services, QWidget *p_host, QObject *p_parent) {
                                 return new TypstExporter(p_services, p_host, p_parent);
                               });
 +#endif
    p_factory.registerRenderer(QStringLiteral("Markdown"), markdownCapabilities, webRenderer);
+   p_factory.registerRenderer(QStringLiteral("AsciiDoc"), asciiDocCapabilities, webRenderer);
    p_factory.registerRenderer(QStringLiteral("Text"), textCapabilities, webRenderer);
-   p_factory.registerRenderer(QStringLiteral("Others"), textCapabilities, webRenderer);
 diff --git a/src/gui/services/viewwindowfactory.cpp b/src/gui/services/viewwindowfactory.cpp
-index 1e89c1f..de6d93d 100644
+index e771b038..3cc799f6 100644
 --- a/src/gui/services/viewwindowfactory.cpp
 +++ b/src/gui/services/viewwindowfactory.cpp
-@@ -12,7 +12,9 @@
+@@ -13,7 +13,9 @@
  #include <widgets/richtextviewwindow.h>
  #include <widgets/textviewwindow2.h>
  #include <widgets/todoviewwindow.h>
@@ -164,7 +222,7 @@ index 1e89c1f..de6d93d 100644
  
  #if QT_VERSION >= QT_VERSION_CHECK(6, 9, 0)
  #include <widgets/pdfviewwindow2.h>
-@@ -39,11 +41,20 @@ void ViewWindowFactory::registerBuiltInCreators() {
+@@ -54,11 +56,20 @@ void ViewWindowFactory::registerBuiltInCreators() {
                       ViewWindowMode p_mode) -> ViewWindow2 * {
                      return new TodoViewWindow(p_services, p_buffer, p_parent, p_mode);
                    });
@@ -186,10 +244,10 @@ index 1e89c1f..de6d93d 100644
                    [](ServiceLocator &p_services, const Buffer2 &p_buffer, QWidget *p_parent,
                       ViewWindowMode) -> ViewWindow2 * {
 diff --git a/src/main.cpp b/src/main.cpp
-index 21c9fee..0267bd8 100644
+index 092b83de..1d9cb01d 100644
 --- a/src/main.cpp
 +++ b/src/main.cpp
-@@ -71,7 +71,9 @@
+@@ -72,7 +72,9 @@
  #include <utils/autostartutils.h>
  #include <utils/docsutils.h>
  #include <vtextedit/spellchecker.h>
@@ -199,23 +257,69 @@ index 21c9fee..0267bd8 100644
  #include <vxcore/vxcore.h>
  #include <widgets/editors/markdownviewerpool.h>
  #include <widgets/editors/markdownwebjobhost.h>
-@@ -722,9 +724,11 @@ int main(int argc, char *argv[]) {
-     themeService.setHookManager(&hookManager);
-     qInfo() << "ThemeService registered";
+@@ -783,8 +785,10 @@ int main(int argc, char *argv[]) {
+     startup.checkpoint("theme");
  
-+#ifdef VTEXTEDIT_ENABLE_TYPST
      // Outlives every editor and accepted-close image scan; native calls drain on teardown.
++#ifdef VTEXTEDIT_ENABLE_TYPST
      vte::TypstRuntime typstRuntime;
      serviceLocator.registerService<vte::TypstRuntime>(&typstRuntime);
 +#endif
+     startup.checkpoint("typst_runtime");
  
      // Shared QtWebEngine profile with a disk HTTP cache. Declared here (before MainWindow2) so
-     // that stack destruction tears the window - and every page using this profile - down first.
+diff --git a/src/notelinkextractors.cpp b/src/notelinkextractors.cpp
+index 80088176..3d64ceff 100644
+--- a/src/notelinkextractors.cpp
++++ b/src/notelinkextractors.cpp
+@@ -16,7 +16,9 @@
+ 
+ #include <m3/m3.h>
+ #include <vtextedit/asciidocdocument.h>
++#ifdef VTEXTEDIT_ENABLE_TYPST
+ #include <vtextedit/typstcompiler.h>
++#endif
+ #include <vxcore/vxcore_results.h>
+ 
+ #include <core/services/notebookcoreservice.h>
+@@ -143,6 +145,7 @@ public:
+   }
+ };
+ 
++#ifdef VTEXTEDIT_ENABLE_TYPST
+ class TypstNoteLinkExtractor final : public INoteLinkExtractor {
+ public:
+   QString fileTypeName() const override { return QStringLiteral("Typst"); }
+@@ -174,6 +177,7 @@ public:
+     return VXCORE_OK;
+   }
+ };
++#endif
+ 
+ class TodoNoteLinkExtractor final : public INoteLinkExtractor {
+ public:
+@@ -539,12 +543,16 @@ void registerExtractor(NotebookCoreService &p_notebooks, const INoteLinkExtracto
+ void vnotex::registerNoteLinkExtractors(NotebookCoreService &p_notebooks) {
+   static const MindMapNoteLinkExtractor c_mindMapExtractor;
+   static const AsciiDocNoteLinkExtractor c_asciiDocExtractor;
++#ifdef VTEXTEDIT_ENABLE_TYPST
+   static const TypstNoteLinkExtractor c_typstExtractor;
++#endif
+   static const TodoNoteLinkExtractor c_todoExtractor;
+   static const RichTextNoteLinkExtractor c_richTextExtractor;
+   registerExtractor(p_notebooks, c_mindMapExtractor);
+   registerExtractor(p_notebooks, c_asciiDocExtractor);
++#ifdef VTEXTEDIT_ENABLE_TYPST
+   registerExtractor(p_notebooks, c_typstExtractor);
++#endif
+   registerExtractor(p_notebooks, c_todoExtractor);
+   registerExtractor(p_notebooks, c_richTextExtractor);
+ }
 diff --git a/src/widgets/CMakeLists.txt b/src/widgets/CMakeLists.txt
-index 68d3ac4..4d15e6d 100644
+index 8b941a7e..56f7dd77 100644
 --- a/src/widgets/CMakeLists.txt
 +++ b/src/widgets/CMakeLists.txt
-@@ -154,7 +154,6 @@ target_sources(vnote PRIVATE
+@@ -166,7 +166,6 @@ target_sources(vnote PRIVATE
      textviewwindow2.cpp textviewwindow2.h
      textviewwindowhelper.h
      todoviewwindow.cpp todoviewwindow.h
@@ -223,7 +327,7 @@ index 68d3ac4..4d15e6d 100644
      titlebar.cpp titlebar.h
      titlebarcontainer.cpp titlebarcontainer.h
      titletoolbar2.cpp titletoolbar2.h
-@@ -175,3 +174,9 @@ target_sources(vnote PRIVATE
+@@ -187,3 +186,9 @@ target_sources(vnote PRIVATE
      wordcountpopup2.cpp wordcountpopup2.h
      zoomtoolbar.cpp zoomtoolbar.h
  )
@@ -233,14 +337,14 @@ index 68d3ac4..4d15e6d 100644
 +        typstviewwindow.cpp typstviewwindow.h
 +    )
 +endif()
-diff --git a/src/widgets/editors/markdownvieweradapter.cpp b/src/widgets/editors/markdownvieweradapter.cpp
-index 540a5fa..52c749c 100644
---- a/src/widgets/editors/markdownvieweradapter.cpp
-+++ b/src/widgets/editors/markdownvieweradapter.cpp
-@@ -22,8 +22,10 @@
- #include <gui/services/themeservice.h>
- #include <gui/utils/imageutils.h>
- #include <utils/sectionnumberutils.h>
+diff --git a/src/widgets/editors/rendereddocumentadapter.cpp b/src/widgets/editors/rendereddocumentadapter.cpp
+index e3c09391..79518ce4 100644
+--- a/src/widgets/editors/rendereddocumentadapter.cpp
++++ b/src/widgets/editors/rendereddocumentadapter.cpp
+@@ -12,8 +12,10 @@
+ 
+ #include <core/logging.h>
+ #include <core/servicelocator.h>
 +#ifdef VTEXTEDIT_ENABLE_TYPST
  #include <vtextedit/typstfragmentrenderer.h>
  #include <vtextedit/typstruntime.h>
@@ -248,7 +352,7 @@ index 540a5fa..52c749c 100644
  
  using namespace vnotex;
  
-@@ -89,6 +91,7 @@ QJsonObject typstFailure(const QString &p_error) {
+@@ -79,6 +81,7 @@ QJsonObject typstFailure(const QString &p_error) {
            {QStringLiteral("pageCount"), 0},   {QStringLiteral("error"), p_error}};
  }
  
@@ -256,26 +360,25 @@ index 540a5fa..52c749c 100644
  QJsonObject typstResult(const vte::TypstFragmentRenderer::Result &p_result) {
    if (!p_result.isSuccess() && typstUtf8Size(p_result.m_error, c_maxTypstError) > 0) {
      return typstFailure(p_result.m_error);
-@@ -109,6 +112,7 @@ QJsonObject typstResult(const vte::TypstFragmentRenderer::Result &p_result) {
+@@ -99,6 +102,7 @@ QJsonObject typstResult(const vte::TypstFragmentRenderer::Result &p_result) {
            {QStringLiteral("pageCount"), p_result.m_pageCount},
            {QStringLiteral("error"), QString()}};
  }
 +#endif
- } // namespace
  
- MarkdownViewerAdapter::Position::Position(int p_lineNumber, const QString &p_anchor)
-@@ -146,8 +150,10 @@ MarkdownViewerAdapter::~MarkdownViewerAdapter() {
-   m_typstActive.reset();
+ QString imageDataUrl(const QByteArray &p_data, const QString &p_mime) {
+   if (p_data.isEmpty() || p_mime.isEmpty())
+@@ -127,7 +131,9 @@ RenderedDocumentAdapter::~RenderedDocumentAdapter() {
    m_typstQueue.clear();
    m_typstIds.clear();
-+#ifdef VTEXTEDIT_ENABLE_TYPST
    // Facade destruction suppresses callbacks and releases native work without waiting.
++#ifdef VTEXTEDIT_ENABLE_TYPST
    delete m_typstRenderer;
 +#endif
  }
  
- void MarkdownViewerAdapter::setProtectedView(bool p_protected) {
-@@ -935,6 +941,7 @@ void MarkdownViewerAdapter::enqueueTypst(const QString &p_id, const QString &p_s
+ void RenderedDocumentAdapter::setAsciiDoc(const QString &p_token,
+@@ -631,6 +637,7 @@ void RenderedDocumentAdapter::enqueueTypst(const QString &p_id, const QString &p
      return;
    }
    if (!m_typstRenderer) {
@@ -283,7 +386,7 @@ index 540a5fa..52c749c 100644
      auto *runtime = m_services ? m_services->get<vte::TypstRuntime>() : nullptr;
      if (!runtime || !runtime->isAvailable()) {
        emit typstReady(p_id, typstFailure(tr("Typst runtime is unavailable.")));
-@@ -962,6 +969,10 @@ void MarkdownViewerAdapter::enqueueTypst(const QString &p_id, const QString &p_s
+@@ -658,6 +665,10 @@ void RenderedDocumentAdapter::enqueueTypst(const QString &p_id, const QString &p
                m_typstIds.remove(request->m_id);
                emit typstReady(request->m_id, result);
              });
@@ -294,14 +397,14 @@ index 540a5fa..52c749c 100644
    }
    if (m_typstQueue.size() >= c_maxTypstWaiting ||
        sourceBytes > c_maxTypstQueuedSource - m_typstQueuedBytes) {
-@@ -1004,11 +1015,15 @@ void MarkdownViewerAdapter::startNextTypst() {
+@@ -700,11 +711,15 @@ void RenderedDocumentAdapter::startNextTypst() {
      m_typstActive = std::move(request);
      m_typstInFlight = true;
      const auto &active = *m_typstActive;
 +#ifdef VTEXTEDIT_ENABLE_TYPST
      const bool accepted =
          active.m_markup ? m_typstRenderer->renderMarkupToSvg(active.m_source, active.m_foreground,
-                                                              m_protectedView)
+                                                              m_protectedView || m_strictDocument)
                          : m_typstRenderer->renderMathToSvg(active.m_source, active.m_display,
                                                             active.m_foreground, m_protectedView);
 +#else
@@ -310,7 +413,7 @@ index 540a5fa..52c749c 100644
      if (accepted) {
        // Only native work needs the source now; retain identity, not another source copy.
        m_typstActive->m_source.clear();
-@@ -1058,7 +1073,9 @@ void MarkdownViewerAdapter::retireTypst(const QString &p_scope, bool p_readersOn
+@@ -754,7 +769,9 @@ void RenderedDocumentAdapter::retireTypst(const QString &p_scope, bool p_readers
    if (cancelActive) {
      // Clear ownership first and cancel before signals can submit replacement work.
      // Keep m_typstInFlight until the facade's asynchronous terminal callback.

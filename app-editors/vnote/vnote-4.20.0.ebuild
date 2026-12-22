@@ -456,6 +456,7 @@ src_configure() {
 	local mycmakeargs=(
 		-DVTEXTEDIT_ENABLE_TYPST=$(usex typst ON OFF)
 		-DFETCHCONTENT_SOURCE_DIR_VNOTE_CPP_HTTPLIB="${WORKDIR}/cpp-httplib-${CPP_HTTPLIB_COMMIT}"
+		-DVNOTE_USE_FAST_LINKER=OFF
 	)
 	cmake_src_configure
 }
