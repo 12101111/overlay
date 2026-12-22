@@ -1,0 +1,20 @@
+diff --git a/crates/sandbox_linux/src/helper.rs b/crates/sandbox_linux/src/helper.rs
+index 1111111..2222222 100644
+--- a/crates/sandbox_linux/src/helper.rs
++++ b/crates/sandbox_linux/src/helper.rs
+@@ -199,13 +199,13 @@ fn bring_up_loopback() -> Result<()> {
+     unsafe {
+         cvt(libc::ioctl(
+             socket.as_raw_fd(),
+-            libc::SIOCGIFFLAGS,
++            libc::SIOCGIFFLAGS as libc::Ioctl,
+             &mut request,
+         ))?;
+         request.ifr_ifru.ifru_flags |= libc::IFF_UP as libc::c_short;
+         cvt(libc::ioctl(
+             socket.as_raw_fd(),
+-            libc::SIOCSIFFLAGS,
++            libc::SIOCSIFFLAGS as libc::Ioctl,
+             &request,
+         ))
+         .context("bringing up loopback")?;

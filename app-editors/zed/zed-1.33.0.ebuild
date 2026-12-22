@@ -165,7 +165,10 @@ BDEPEND="
 	')
 "
 
-PATCHES=( "${FILESDIR}/webrtc.patch" )
+PATCHES=(
+	"${FILESDIR}/webrtc.patch"
+	"${FILESDIR}/zed-1.33.0-musl-ioctl.patch"
+)
 
 QA_FLAGS_IGNORED="usr/bin/zedit"
 
