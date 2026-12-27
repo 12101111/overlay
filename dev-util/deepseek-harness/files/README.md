@@ -82,7 +82,7 @@ loads.
 and `win32` runtime sources upstream; on loong/riscv the addon is skipped and
 the loader's fallback applies.
 
-0.3.0 depends on `node-addon-require-builtin@^0.1.10`, but 0.1.10 was never
+0.4.0 depends on `node-addon-require-builtin@^0.1.10`, but 0.1.10 was never
 pushed to the public repository (its last commit is `release: 0.1.9`).  The
 ebuild therefore builds the 0.1.9 sources; comparing the two published
 prebuilt addons shows the only native difference is one extra Electron runtime
@@ -165,12 +165,12 @@ host, and the local registry has to answer.  A missing optional dependency is
 only a warning (pnpm prints `could not be fetched ... Excluding it`), which is
 what keeps a musl host working when the glibc engine is not in the registry.
 
-Counts for 0.3.0-rc.4: `NPMPKGS` 675 (105 MiB), `NPMPKGS_X64` 11 (34 MiB),
+Counts for 0.4.0-rc.1: `NPMPKGS` 678 (106 MiB), `NPMPKGS_X64` 11 (34 MiB),
 `NPMPKGS_ARM64` 11 (37 MiB), plus one LibreOfficeKit engine (100 MiB on x64
 glibc, 96 MiB on arm64 glibc, 46 MiB WASM).  That makes a glibc amd64 build
-239 MiB, musl amd64 185 MiB, glibc arm64 238 MiB and musl arm64 188 MiB.  The
+239 MiB, musl amd64 186 MiB, glibc arm64 238 MiB and musl arm64 188 MiB.  The
 CLI tarball, the source archive, the require-builtin archive and the
-`node-addon-api` headers are four more distfiles; `Manifest` carries 704
+`node-addon-api` headers are four more distfiles; `Manifest` carries 707
 entries (every arch and libc variant).
 
 pnpm is a runtime dependency as well, because `dsh plugin` forwards its
