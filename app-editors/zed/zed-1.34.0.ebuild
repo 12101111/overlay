@@ -11,28 +11,32 @@ CRATES="
 declare -A GIT_CRATES=(
 	[alacritty_terminal]='https://github.com/zed-industries/alacritty;4c129667ce56611becdc82de6e28218c80e2e88f;alacritty-%commit%/alacritty_terminal'
 	[async-pipe]='https://github.com/zed-industries/async-pipe-rs;82d00a04211cf4e1236029aa03e6b6ce2a74c553;async-pipe-rs-%commit%'
-	[async-process]='https://github.com/zed-industries/async-process;0b6d6713570af61806e1e5cb40e0f757cb93fd9d;async-process-%commit%'
-	[bench_metrics]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/bench_metrics'
+	[async-process]='https://github.com/zed-industries/async-process;38a7dba2fd347920788adf3d7b69e87b393af757;async-process-%commit%'
 	[calloop]='https://github.com/zed-industries/calloop;3759371fee14c40066d64777e2a36b6ffcc22590;calloop-%commit%'
 	[crash-context]='https://github.com/rust-minidump/minidump-writer;911b04e09b79b736cc15cbe712e83e2d3f348bb9;minidump-writer-%commit%/crates/crash-context'
 	[dap-types]='https://github.com/zed-industries/dap-types;1b461b310481d01e02b2603c16d7144b926339f8;dap-types-%commit%/dap-types'
-	[derive_refineable]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/refineable/derive_refineable'
 	[gh-workflow-macros]='https://github.com/zed-industries/gh-workflow;37f3c0575d379c218a9c455ee67585184e40d43f;gh-workflow-%commit%/crates/gh-workflow-macros'
 	[gh-workflow]='https://github.com/zed-industries/gh-workflow;37f3c0575d379c218a9c455ee67585184e40d43f;gh-workflow-%commit%/crates/gh-workflow'
-	[gpui]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/gpui'
-	[gpui_apple]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/gpui_apple'
-	[gpui_d3d11]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/gpui_d3d11'
-	[gpui_ios]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/gpui_ios'
-	[gpui_linux]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/gpui_linux'
-	[gpui_macos]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/gpui_macos'
-	[gpui_macros]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/gpui_macros'
-	[gpui_platform]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/gpui_platform'
-	[gpui_shared_string]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/gpui_shared_string'
-	[gpui_util]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/gpui_util'
-	[gpui_web]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/gpui_web'
-	[gpui_wgpu]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/gpui_wgpu'
-	[gpui_windows]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/gpui_windows'
-	[http_client]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/http_client'
+	[gpui-macros]='https://github.com/zed-industries/gpui;ae352876787d0f3ec39592b7ba8fc6186eb4700e;gpui-%commit%/crates/gpui_macros'
+	[gpui]='https://github.com/zed-industries/gpui;ae352876787d0f3ec39592b7ba8fc6186eb4700e;gpui-%commit%/crates/gpui'
+	[gpui_bench_metrics]='https://github.com/zed-industries/gpui;ae352876787d0f3ec39592b7ba8fc6186eb4700e;gpui-%commit%/crates/bench_metrics'
+	[gpui_derive_refineable]='https://github.com/zed-industries/gpui;ae352876787d0f3ec39592b7ba8fc6186eb4700e;gpui-%commit%/crates/refineable/derive_refineable'
+	[gpui_http_client]='https://github.com/zed-industries/gpui;ae352876787d0f3ec39592b7ba8fc6186eb4700e;gpui-%commit%/crates/http_client'
+	[gpui_platform]='https://github.com/zed-industries/gpui;ae352876787d0f3ec39592b7ba8fc6186eb4700e;gpui-%commit%/crates/gpui_platform'
+	[gpui_platform_apple]='https://github.com/zed-industries/gpui;ae352876787d0f3ec39592b7ba8fc6186eb4700e;gpui-%commit%/crates/gpui_platform_apple'
+	[gpui_platform_ios]='https://github.com/zed-industries/gpui;ae352876787d0f3ec39592b7ba8fc6186eb4700e;gpui-%commit%/crates/gpui_platform_ios'
+	[gpui_platform_linux]='https://github.com/zed-industries/gpui;ae352876787d0f3ec39592b7ba8fc6186eb4700e;gpui-%commit%/crates/gpui_platform_linux'
+	[gpui_platform_macos]='https://github.com/zed-industries/gpui;ae352876787d0f3ec39592b7ba8fc6186eb4700e;gpui-%commit%/crates/gpui_platform_macos'
+	[gpui_platform_web]='https://github.com/zed-industries/gpui;ae352876787d0f3ec39592b7ba8fc6186eb4700e;gpui-%commit%/crates/gpui_platform_web'
+	[gpui_platform_windows]='https://github.com/zed-industries/gpui;ae352876787d0f3ec39592b7ba8fc6186eb4700e;gpui-%commit%/crates/gpui_platform_windows'
+	[gpui_refineable]='https://github.com/zed-industries/gpui;ae352876787d0f3ec39592b7ba8fc6186eb4700e;gpui-%commit%/crates/refineable'
+	[gpui_renderer_d3d11]='https://github.com/zed-industries/gpui;ae352876787d0f3ec39592b7ba8fc6186eb4700e;gpui-%commit%/crates/gpui_renderer_d3d11'
+	[gpui_renderer_metal]='https://github.com/zed-industries/gpui;ae352876787d0f3ec39592b7ba8fc6186eb4700e;gpui-%commit%/crates/gpui_renderer_metal'
+	[gpui_renderer_wgpu]='https://github.com/zed-industries/gpui;ae352876787d0f3ec39592b7ba8fc6186eb4700e;gpui-%commit%/crates/gpui_renderer_wgpu'
+	[gpui_scheduler]='https://github.com/zed-industries/gpui;ae352876787d0f3ec39592b7ba8fc6186eb4700e;gpui-%commit%/crates/gpui_scheduler'
+	[gpui_shared_string]='https://github.com/zed-industries/gpui;ae352876787d0f3ec39592b7ba8fc6186eb4700e;gpui-%commit%/crates/gpui_shared_string'
+	[gpui_sum_tree]='https://github.com/zed-industries/gpui;ae352876787d0f3ec39592b7ba8fc6186eb4700e;gpui-%commit%/crates/sum_tree'
+	[gpui_util]='https://github.com/zed-industries/gpui;ae352876787d0f3ec39592b7ba8fc6186eb4700e;gpui-%commit%/crates/gpui_util'
 	[khronos-egl]='https://github.com/zed-industries/khronos-egl;42214b36347b108fd9630ca6254b96dde59e04fe;khronos-egl-%commit%'
 	[libwebrtc]='https://github.com/zed-industries/livekit-rust-sdks;fbda05eb278b4a7c5be8fc9b2a92e9b62e732236;livekit-rust-sdks-%commit%/libwebrtc'
 	[livekit-api]='https://github.com/zed-industries/livekit-rust-sdks;fbda05eb278b4a7c5be8fc9b2a92e9b62e732236;livekit-rust-sdks-%commit%/livekit-api'
@@ -69,10 +73,7 @@ declare -A GIT_CRATES=(
 	[pet-windows-store]='https://github.com/microsoft/python-environment-tools;ecd5ad65a8bc397fcb9181036eb800fbfc9d6a7f;python-environment-tools-%commit%/crates/pet-windows-store'
 	[pet-winpython]='https://github.com/microsoft/python-environment-tools;ecd5ad65a8bc397fcb9181036eb800fbfc9d6a7f;python-environment-tools-%commit%/crates/pet-winpython'
 	[pet]='https://github.com/microsoft/python-environment-tools;ecd5ad65a8bc397fcb9181036eb800fbfc9d6a7f;python-environment-tools-%commit%/crates/pet'
-	[refineable]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/refineable'
 	[rodio]='https://github.com/RustAudio/rodio;3ee9745862279ce1d18db593155016e7ce024aeb;rodio-%commit%'
-	[scheduler]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/scheduler'
-	[sum_tree]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/sum_tree'
 	[trash]='https://github.com/zed-industries/trash-rs;41c6c800d884a89351f3b8856d12894cccee261d;trash-rs-%commit%'
 	[tree-sitter-cpp]='https://github.com/tree-sitter/tree-sitter-cpp;5cb9b693cfd7bfacab1d9ff4acac1a4150700609;tree-sitter-cpp-%commit%'
 	[tree-sitter-gitcommit]='https://github.com/zed-industries/tree-sitter-git-commit;88309716a69dd13ab83443721ba6e0b491d37ee9;tree-sitter-git-commit-%commit%'
@@ -167,7 +168,7 @@ BDEPEND="
 
 PATCHES=(
 	"${FILESDIR}/webrtc.patch"
-	"${FILESDIR}/zed-1.33.0-musl-ioctl.patch"
+	"${FILESDIR}/zed-1.34.0-musl-ioctl.patch"
 )
 
 QA_FLAGS_IGNORED="usr/bin/zedit"
@@ -207,7 +208,7 @@ src_prepare() {
 	sed -i '/^Keywords=zed;$/d' ${APP_ID}.desktop || die
 
 	# Cargo offline fetch workaround
-	local ASYNC_PROCESS_COMMIT="0b6d6713570af61806e1e5cb40e0f757cb93fd9d"
+	local ASYNC_PROCESS_COMMIT="38a7dba2fd347920788adf3d7b69e87b393af757"
 	local ASYNC_PROCESS_GIT="async-process = { git = \"https://github.com/zed-industries/async-process.git\", rev = \"${ASYNC_PROCESS_COMMIT}\""
 	local ASYNC_PROCESS_PATH="async-process = \\{ path = \"${WORKDIR}/async-process-${ASYNC_PROCESS_COMMIT}\""
 
