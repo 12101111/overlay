@@ -14,10 +14,9 @@ index ae38b87d..71f75f09 100644
  set(VTEXTEDIT_BUILD_TESTS ${VNOTE_BUILD_TESTS} CACHE BOOL "Build vtextedit tests with VNote tests" FORCE)
  # VNote uses the embedded catalog only, independent of user/system KDE data folders.
 diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
-index 70927000..126f7b4c 100644
 --- a/src/CMakeLists.txt
 +++ b/src/CMakeLists.txt
-@@ -90,24 +90,28 @@ add_dependencies(vnote VX_EXTRA_RESOURCE)
+@@ -92,24 +92,28 @@
  
  # Always refresh runtime dependencies, including builds that do not relink vnote.
  add_custom_target(vnote_typst_runtime)
@@ -61,8 +60,8 @@ index 70927000..126f7b4c 100644
 +    endif()
 +endif()
 +if(APPLE)
-     set_property(TARGET vnote APPEND PROPERTY BUILD_RPATH "@executable_path/../Frameworks")
-     set_property(TARGET vnote APPEND PROPERTY INSTALL_RPATH "@executable_path/../Frameworks")
+     set_property(TARGET vnote vnote-cli APPEND PROPERTY BUILD_RPATH "@executable_path/../Frameworks")
+     set_property(TARGET vnote vnote-cli APPEND PROPERTY INSTALL_RPATH "@executable_path/../Frameworks")
  elseif(UNIX)
 diff --git a/src/Packaging.cmake b/src/Packaging.cmake
 index e2bfbc6b..5189a7d0 100644
@@ -244,20 +243,19 @@ index e771b038..3cc799f6 100644
                    [](ServiceLocator &p_services, const Buffer2 &p_buffer, QWidget *p_parent,
                       ViewWindowMode) -> ViewWindow2 * {
 diff --git a/src/main.cpp b/src/main.cpp
-index 092b83de..1d9cb01d 100644
 --- a/src/main.cpp
 +++ b/src/main.cpp
-@@ -72,7 +72,9 @@
+@@ -81,7 +81,9 @@
  #include <utils/autostartutils.h>
  #include <utils/docsutils.h>
  #include <vtextedit/spellchecker.h>
 +#ifdef VTEXTEDIT_ENABLE_TYPST
  #include <vtextedit/typstruntime.h>
 +#endif
+ #include <vxcore/notebook_json_keys.h>
  #include <vxcore/vxcore.h>
  #include <widgets/editors/markdownviewerpool.h>
- #include <widgets/editors/markdownwebjobhost.h>
-@@ -783,8 +785,10 @@ int main(int argc, char *argv[]) {
+@@ -813,8 +815,10 @@
      startup.checkpoint("theme");
  
      // Outlives every editor and accepted-close image scan; native calls drain on teardown.

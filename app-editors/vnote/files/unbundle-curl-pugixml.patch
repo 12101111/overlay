@@ -1,8 +1,7 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 32f41dc..cae9f34 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -48,6 +48,12 @@ set(CMAKE_AUTORCC OFF)
+@@ -48,6 +48,12 @@
  
  set(CMAKE_POSITION_INDEPENDENT_CODE ON)
  
@@ -15,28 +14,29 @@ index 32f41dc..cae9f34 100644
  find_package(Threads REQUIRED)
  
  # Android, iOS and other Unix targets use OpenSSL; desktop Apple retains SecureTransport.
-@@ -105,15 +111,6 @@ if(VXCORE_INSTALL)
+@@ -105,17 +111,9 @@
      install(FILES "${_vxcore_sodium_source_dir}/LICENSE"
          DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/vxcore RENAME LICENSE.libsodium-cmake)
  
 -    get_target_property(_vxcore_pugixml_license pugixml VXCORE_LICENSE_FILE)
 -    install(FILES "${_vxcore_pugixml_license}"
 -        DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/vxcore RENAME LICENSE.pugixml)
+     get_target_property(_vxcore_yaml_license yaml VXCORE_LICENSE_FILE)
+     install(FILES "${_vxcore_yaml_license}"
+         DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/vxcore RENAME LICENSE.libyaml)
 -    if(NOT APPLE OR CMAKE_SYSTEM_NAME STREQUAL "iOS")
 -        get_target_property(_vxcore_curl_license vxcore_webdav_curl VXCORE_LICENSE_FILE)
 -        install(FILES "${_vxcore_curl_license}"
 -            DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/vxcore RENAME LICENSE.curl)
 -    endif()
--
+ 
      install(DIRECTORY include/
          DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
-         FILES_MATCHING PATTERN "*.h" PATTERN "mobile" EXCLUDE
 diff --git a/third_party/CMakeLists.txt b/third_party/CMakeLists.txt
-index 1c2b55f..1db7782 100644
 --- a/third_party/CMakeLists.txt
 +++ b/third_party/CMakeLists.txt
-@@ -152,141 +152,19 @@ endfunction()
- vxcore_add_sodium()
+@@ -140,141 +140,19 @@
+ vxcore_add_libyaml()
  
  
 -# Keep WebDAV dependency options local, just like the sodium adapter above.

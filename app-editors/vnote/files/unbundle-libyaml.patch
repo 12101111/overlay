@@ -1,0 +1,54 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -48,11 +48,14 @@
+ 
+ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+ 
+-# WebDAV uses the system libcurl and pugixml instead of vendored copies. They
+-# are looked up in the top-level directory so the imported targets are visible
+-# to every subdirectory (imported targets are directory-scoped).
++# WebDAV uses the system libcurl and pugixml, and vxcore uses the system
++# libyaml, instead of vendored copies. They are looked up in the top-level
++# directory so the imported targets are visible to every subdirectory
++# (imported targets are directory-scoped).
+ find_package(CURL 7.64 REQUIRED)
+ find_package(pugixml REQUIRED CONFIG)
++find_package(PkgConfig REQUIRED)
++pkg_check_modules(VXCORE_LIBYAML REQUIRED IMPORTED_TARGET yaml-0.1)
+ 
+ find_package(Threads REQUIRED)
+ 
+diff --git a/third_party/CMakeLists.txt b/third_party/CMakeLists.txt
+--- a/third_party/CMakeLists.txt
++++ b/third_party/CMakeLists.txt
+@@ -153,25 +153,10 @@
+ vxcore_add_sodium()
+ 
+ function(vxcore_add_libyaml)
+-  include(FetchContent)
+-  set(CMAKE_POLICY_DEFAULT_CMP0077 NEW)
+-  if(POLICY CMP0135)
+-    cmake_policy(SET CMP0135 NEW)
+-  endif()
+-  set(BUILD_SHARED_LIBS OFF)
+-  set(BUILD_TESTING OFF)
+-  # Add manually with EXCLUDE_FROM_ALL: libyaml installs its SDK unconditionally.
+-  FetchContent_Declare(vxcore_libyaml
+-    URL https://github.com/yaml/libyaml/archive/refs/tags/0.2.7.tar.gz
+-    URL_HASH SHA256=7f76964485c67dc4e1537fdfd4ad5c8772bcef501c5451b617e43f831034994e
+-    SOURCE_SUBDIR no_auto_add
+-  )
+-  FetchContent_MakeAvailable(vxcore_libyaml)
+-  add_subdirectory("${vxcore_libyaml_SOURCE_DIR}" "${vxcore_libyaml_BINARY_DIR}" EXCLUDE_FROM_ALL)
+-  set_target_properties(yaml PROPERTIES
+-    MSVC_RUNTIME_LIBRARY "${CMAKE_MSVC_RUNTIME_LIBRARY}"
+-    VXCORE_LICENSE_FILE "${vxcore_libyaml_SOURCE_DIR}/License"
+-  )
++  # Use the system libyaml found through pkg-config instead of fetching and
++  # building a bundled copy.
++  add_library(yaml INTERFACE)
++  target_link_libraries(yaml INTERFACE PkgConfig::VXCORE_LIBYAML)
+ endfunction()
+ 
+ vxcore_add_libyaml()

@@ -406,6 +406,7 @@ DEPEND="
 	!typst? ( dev-qt/qtwebengine:6 )
 	dev-qt/qtsvg:6=
 	dev-libs/qtkeychain:=
+	dev-libs/libyaml
 	dev-libs/openssl
 	dev-libs/pugixml
 	>=dev-libs/libgit2-1.9.2
@@ -439,6 +440,7 @@ src_prepare() {
 	pushd "${S}/libs/vxcore" > /dev/null || die
 	eapply "${FILESDIR}/unbundle-libgit2.patch"
 	eapply "${FILESDIR}/unbundle-curl-pugixml.patch"
+	eapply "${FILESDIR}/unbundle-libyaml.patch"
 	popd > /dev/null || die
 	# Don't install license files for libs that are no longer bundled.
 	eapply "${FILESDIR}/drop-unbundled-lib-licenses.patch"
